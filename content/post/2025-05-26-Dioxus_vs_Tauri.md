@@ -2,7 +2,7 @@
 author: Lionel.J
 title: Dioxus vs Tauri
 subtitle: Brief Comparison of Dioxus and Tauri
-description: Dioxus 와 Tauri의 간단한 비교
+description: "Rust 기반 크로스 플랫폼 프레임워크 Dioxus와 Tauri의 아키텍처, 렌더링 방식, 바이너리 크기, 플랫폼 지원 및 선택 기준을 비교 정리합니다."
 date: 2025-05-26T10:11:23+09:00
 publishDate: 2025-05-26
 image: ""

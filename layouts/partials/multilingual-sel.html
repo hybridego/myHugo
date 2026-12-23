@@ -1,6 +1,4 @@
- <!-- Language Selector -->
- <label class="sr-only" for="about-language">소개 언어 선택</label>
- <select id="about-language" class="sel-lang" onchange="onLanChange(this.value)">
-    <option value="0" selected> Korean </option>
-    <option value="1"> English </option>
-</select>
+<div class="lang-switcher" role="group" aria-label="소개 언어 선택">
+    <button type="button" class="lang-switcher__btn" data-lang="ko" aria-pressed="true">한국어</button>
+    <button type="button" class="lang-switcher__btn" data-lang="en" aria-pressed="false">English</button>
+</div>

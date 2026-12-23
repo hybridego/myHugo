@@ -1,16 +1,19 @@
 <!-- Pagination -->
 {{ $pag := $.Paginator }}
 {{ if gt $pag.TotalPages 1 }}
-<ul class="pager" data-pagefind-ignore="all">
-    {{ if $pag.HasPrev }}
-    <li class="previous">
-        <a href="{{ $pag.Prev.URL }}">&larr; Newer Posts</a>
-    </li>
-    {{ end }}
-    {{ if $pag.HasNext }}
-    <li class="next">
-        <a href="{{ $pag.Next.URL }}">Older Posts &rarr;</a>
-    </li>
-    {{ end }}
-</ul>
+<nav class="pagination-nav" aria-label="페이지 탐색" data-pagefind-ignore="all">
+    <ul class="pager">
+        {{ if $pag.HasPrev }}
+        <li class="previous">
+            <a href="{{ $pag.Prev.URL }}" rel="prev">&larr; Newer Posts</a>
+        </li>
+        {{ end }}
+        <li class="pager-status" aria-current="page">{{ $pag.PageNumber }} / {{ $pag.TotalPages }}</li>
+        {{ if $pag.HasNext }}
+        <li class="next">
+            <a href="{{ $pag.Next.URL }}" rel="next">Older Posts &rarr;</a>
+        </li>
+        {{ end }}
+    </ul>
+</nav>
 {{ end }}

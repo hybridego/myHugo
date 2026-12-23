@@ -1,2 +1,31 @@
-{{ $paginator := .Paginate (where .Data.Pages "Section" "post") }}
-{{ partial "posts.html" . }}
+{{- $pages := where .Data.Pages "Section" "post" -}}
+{{- $paginator := .Paginate $pages.ByDate.Reverse -}}
+{{- $isCategory := eq .Data.Singular "category" -}}
+<div data-pagefind-ignore="all" class="container">
+    <div class="row">
+        <div class="
+            col-lg-8 col-lg-offset-1
+            col-md-8 col-md-offset-1
+            col-sm-12
+            col-xs-12
+            post-container
+        ">
+            <header class="page-header-editorial">
+                <nav class="article-breadcrumb" aria-label="경로">
+                    <a href="{{ "/" | relLangURL }}">홈</a>
+                    <span aria-hidden="true">/</span>
+                    {{ if $isCategory }}
+                    <a href="{{ "categories/" | relLangURL }}">카테고리</a>
+                    {{ else }}
+                    <a href="{{ "tags/" | relLangURL }}">태그</a>
+                    {{ end }}
+                </nav>
+                <h1>{{ if not $isCategory }}#{{ end }}{{ .Title }}</h1>
+                <p class="page-header-editorial__meta">{{ len $pages }}편의 글</p>
+            </header>
+            {{ partial "post_list.html" . }}
+            {{ partial "pagination.html" . }}
+        </div>
+        {{ partial "sidebar.html" . }}
+    </div>
+</div>

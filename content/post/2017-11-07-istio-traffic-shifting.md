@@ -6,7 +6,7 @@ description: "이 작업은 애플리케이션 트래픽을 이전 버전의 서
 excerpt: "이 작업은 애플리케이션 트래픽을 이전 버전의 서비스에서 새 버전으로 점진적으로 마이그레이션하는 방법을 보여줍니다. Istio를 통해 다양한 가중치 규칙(10%, 20%, ··· 100%)을 사용하여 트래픽을 이전 버전 서비스에서 새 버전 서비스로 원활하게 마이그레이션할 수 있습니다."
 date:     2017-11-07
 author:     "Lionel.J"
-image: "/img/istio-traffic-shifting/crossroads.png"
+image: ""
 categories: [ "Tech"]
 tags:
     - Istio
@@ -22,7 +22,7 @@ Istio에 대한 더 많은 내용은 [Istio 중국어 문서](http://istio.doczh
 간단히 하기 위해, 이 작업에서는 `reviews:v1`에서 `reviews:v3`으로 트래픽을 50%, 100%의 가중치로 두 단계에 걸쳐 마이그레이션합니다.
 
 
-# 시작하기 전에
+## 시작하기 전에
 
 * 문서 [설치 가이드](http://istio.doczh.cn/docs/setup/kubernetes/index.html)의 단계에 따라 Istio를 설치하십시오.
 
@@ -31,7 +31,7 @@ Istio에 대한 더 많은 내용은 [Istio 중국어 문서](http://istio.doczh
 > 참고: 이 문서는 예제 애플리케이션이 Kubernetes에 배포되었다고 가정합니다. 모든 예제 명령줄은 규칙 yaml 파일(예: `samples/bookinfo/kube/route-rule-all-v1.yaml`)에 지정된 Kubernetes 버전을 사용합니다. 다른 환경에서 이 작업을 실행하는 경우 `kube`를 해당 환경의 디렉토리(예: Consul 기반 환경의 경우 `samples/bookinfo/consul/route-rule-all-v1.yaml`)로 변경하십시오.
 
 
-# 가중치 기반 버전 라우팅
+## 가중치 기반 버전 라우팅
 
 1. 모든 마이크로서비스의 기본 버전을 v1으로 설정합니다.
 
@@ -70,7 +70,7 @@ Istio에 대한 더 많은 내용은 [Istio 중국어 문서](http://istio.doczh
 
    이제 어떤 사용자로 `productpage` 페이지에 로그인하더라도 빨간 별이 있는 리뷰 정보를 볼 수 있습니다.
 
-# 원리 이해하기
+## 원리 이해하기
 
 이 작업에서 우리는 Istio의 가중치 기반 라우팅 기능을 사용하여 이전 버전의 `reviews` 서비스에서 새 버전 서비스로 트래픽을 점진적으로 마이그레이션했습니다.
 
@@ -78,7 +78,7 @@ Istio에 대한 더 많은 내용은 [Istio 중국어 문서](http://istio.doczh
 
 스케일링을 지원하는 버전별 라우팅 기능에 대한 자세한 내용은 [Istio를 사용한 카나리 배포](https://istio.io/blog/canary-deployments-using-istio.html)를 참조하십시오.
 
-# 정리
+## 정리
 
 * 라우팅 규칙을 삭제합니다.
 
@@ -89,6 +89,6 @@ Istio에 대한 더 많은 내용은 [Istio 중국어 문서](http://istio.doczh
 * 이후 작업을 시도할 계획이 없다면 [BookInfo 정리](http://istio.doczh.cn/docs/guides/bookinfo.html#cleanup)의 단계에 따라 애플리케이션을 종료하십시오.
 
 
-# 추가 자료
+## 추가 자료
 
 * 더 많은 내용은 [요청 라우팅](http://istio.doczh.cn/docs/concepts/traffic-management/rules-configuration.html)을 참조하십시오.

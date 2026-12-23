@@ -1,0 +1,44 @@
+{{- $siteTitle := .Site.Params.title | default .Site.Title -}}
+{{- $author := .Site.Params.author | default "Lionel.J" -}}
+# {{ $siteTitle }}
+
+> {{ .Site.Params.description }} Written by {{ $author }} (HoChul Jeon / 전호철), an embedded systems and Linux software engineer covering Linux, Android BSP, C/C++, Rust, Go, Docker, Kubernetes, Istio service mesh, multimedia (PipeWire, PulseAudio, ALSA), and AI developer tools.
+
+## About the Author
+
+- Name: {{ $author }} (HoChul Jeon / 전호철)
+- Role: Embedded Systems & Linux Software Engineer
+- Profile: {{ "about/" | absURL }}
+{{- with .Site.Params.social.github }}
+- GitHub: {{ . }}
+{{- end }}
+{{- with .Site.Params.social.linkedin }}
+- LinkedIn: {{ . }}
+{{- end }}
+{{- with .Site.Params.social.twitter }}
+- X: {{ . }}
+{{- end }}
+
+## Core Pages
+
+- [Home]({{ .Site.BaseURL }}): Latest technical posts and updates
+- [About]({{ "about/" | absURL }}): Author background, embedded & Linux engineering career, publications, and tech stack
+- [Posts Archive]({{ "archive/" | absURL }}): Chronological index of all blog posts
+- [All Posts]({{ "post/" | absURL }}): Paginated feed of all technical articles
+- [Notes]({{ "notes/" | absURL }}): Personal projects and engineering bookmarks
+- [Categories]({{ "categories/" | absURL }}): Posts organized by topic category
+- [Tags]({{ "tags/" | absURL }}): Complete tag directory
+- [RSS Feed]({{ "index.xml" | absURL }}): XML syndication feed
+- [Sitemap]({{ "sitemap.xml" | absURL }}): XML sitemap
+
+## Categories
+{{ range $name, $taxonomy := .Site.Taxonomies.categories }}
+- [{{ $name }}]({{ printf "categories/%s/" ($name | urlize) | absURL }}) ({{ len $taxonomy.Pages }} posts)
+{{- end }}
+
+## Technical Posts
+{{ $posts := where .Site.RegularPages "Section" "post" }}
+{{- range $posts.ByDate.Reverse }}
+{{- $desc := .Description | default .Summary | plainify | replaceRE "\\s+" " " | strings.TrimSpace | truncate 160 }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}{{ with .Params.categories }} · {{ delimit . ", " }}{{ end }}): {{ $desc }}
+{{- end }}

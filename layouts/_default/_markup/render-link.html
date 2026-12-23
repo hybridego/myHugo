@@ -1,0 +1,6 @@
+{{- $text := strings.TrimSpace (.Text | plainify) -}}
+{{- if ne $text "" -}}
+  {{- $dest := .Destination -}}
+  {{- $isExternal := and (or (hasPrefix $dest "http://") (hasPrefix $dest "https://")) (not (hasPrefix $dest .Page.Site.BaseURL)) -}}
+  <a href="{{ $dest | safeURL }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if $isExternal }} target="_blank" rel="noopener noreferrer"{{ end }}>{{ .Text | safeHTML }}</a>
+{{- end -}}

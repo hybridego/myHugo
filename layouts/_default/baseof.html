@@ -1,17 +1,23 @@
 <!DOCTYPE html>
-{{ $languageCode := .Site.Language.Locale | default .Site.Language.Lang | default "ko-kr" }}
+{{- $languageCode := .Site.Language.Locale | default "ko-KR" -}}
 <html lang="{{ $languageCode }}">
 {{ partial "head.html" . }}
+<body>
+<a class="skip-link" href="#main-content">본문으로 건너뛰기</a>
 {{ partial "nav.html" . }}
 <!-- Page Header -->
-{{ block "header" .}}
-<header class="intro-header" style="background-image: url('{{ .Site.Params.header_image | relURL }}')">
+{{- if ne .Kind "404" }}
+{{ block "header" . }}
+<header class="intro-header{{ if not .IsHome }} intro-header--compact{{ end }}" style="background-image: url('{{ .Site.Params.header_image | relURL }}')">
     <div class="container">
         <div class="row">
-            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1 ">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
                 <div class="site-heading">
-                    <h1>{{ .Site.Title}} </h1>
-                    <!--<hr class="small">-->
+                    {{ if .IsHome }}
+                    <h1>{{ .Site.Title }}</h1>
+                    {{ else }}
+                    <p class="site-title"><a href="{{ "/" | relLangURL }}">{{ .Site.Title }}</a></p>
+                    {{ end }}
                     <span class="subheading">{{ .Site.Params.slogan }}</span>
                 </div>
             </div>
@@ -19,9 +25,12 @@
     </div>
 </header>
 {{ end }}
+{{- end }}
 
+<main id="main-content" tabindex="-1">
 {{ block "main" . }}
 {{ end }}
+</main>
 
 {{ partial "footer.html" . }}
 {{ if .Store.Get "hasMermaid" }}

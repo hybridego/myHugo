@@ -6,7 +6,7 @@ description: "Istio는 Google, IBM, Lyft에서 개발한 서비스 메시(Servic
 excerpt: "Istio는 Google, IBM, Lyft에서 개발한 서비스 메시(Service Mesh) 오픈 소스 프로젝트로, Google이 Kubernetes에 이어 내놓은 또 하나의 걸작입니다. 이 글에서는 베어 메탈에서 Istio 및 Bookinfo 예제 프로그램을 처음부터 구축하는 방법을 시연합니다."
 date:    2017-11-04T12:00:00
 author:     "Lionel.J"
-image: "/img/istio-install_and_example/post-bg.jpg"
+image: ""
 tags:
     - Istio
 URL: "/2017/11/04/istio-install_and_example/"

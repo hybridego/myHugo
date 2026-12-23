@@ -148,7 +148,7 @@ load-module module-rtp-send source=rtp_multicast.monitor destination=224.0.0.56 
 # Combine for simultaneous local + RTP output
 load-module module-combine-sink sink_name=combined slaves=nvtcard,rtp_multicast
 ```
-# 수신 디바이스
+## 수신 디바이스
 ```
 # rtp_recv 용 null-sink 추가
 pactl unload-module module-rtp-recv
@@ -156,27 +156,27 @@ pactl load-module module-rtp-recv sap_address=224.0.0.56 sink=nvtcard
 pactl load-module module-rtp-recv sap_address=224.0.0.56 sink=nvtcard latency_msec=10
 paplay --device=rtp_multicast /root/sine8.wav
 ```
-# 로딩된 모듈 리스트 확인
+## 로딩된 모듈 리스트 확인
 ```
 pactl list short modules
 pactl list module
 ```
-# 기본 소스 확인:
+## 기본 소스 확인
 - source=default는 현재 시스템의 기본 소스를 사용합니다. 어떤 소스가 기본인지 확인하려면 pactl list sources short 명령을 실행해 보세요. 예를 들어, 마이크 입력을 사용하려면 해당 소스 이름을 명시적으로 지정(예: source=alsa_input.hw:0,0)하는 것이 더 안전할 수 있습니다.
 ```
 pactl list sources short
 ```
-# inittab 에 추가
+## inittab 에 추가
 ```
 # PulseAudio를 pulse 유저 대신 root로 실행하도록 설정.
 # Buildroot init 스크립트(/etc/init.d/pulseaudio)나 inittab에 추가:
 ::respawn:/usr/bin/pulseaudio --system --daemonize --high-priority=no --realtime=no -nF /etc/pulse/system.pa
 ```
-# ntp 설정 (target 에서)
+## ntp 설정 (target 에서)
 ```
 busybox ntpd -p 192.168.71.41 -g -n
 ```
-# ffmpeg 변환
+## ffmpeg 변환
 ```
 ffmpeg -i test.mp3 -t 30 -c:a pcm_s16le test_30s.wav
 ```

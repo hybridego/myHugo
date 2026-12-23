@@ -1,4 +1,6 @@
 ---
+title: "About"
+description: "전호철(Lionel.J) — 리눅스·안드로이드 임베디드 시스템, 멀티미디어(ALSA·PulseAudio·PipeWire), 클라우드 백엔드 개발자 소개 및 경력."
 layout: page
 multilingual: true
 ---

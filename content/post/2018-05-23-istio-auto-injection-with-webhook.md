@@ -7,7 +7,7 @@ description: "Kubernetes 1.9 버전은 Admission Webhook(웹 콜백) 확장 메�
 excerpt: "Kubernetes 1.9 버전은 Admission Webhook(웹 콜백) 확장 메커니즘을 도입했습니다. 웹훅을 통해 개발자는 Kubernetes API 서버의 기능을 매우 유연하게 확장하여 API 서버가 리소스를 생성할 때 리소스를 검증하거나 수정할 수 있습니다. Istio 0.7 버전은 Kubernetes 웹훅을 활용하여 사이드카 자동 주입을 구현했습니다."
 date:    2018-05-23
 author:     "Lionel.J"
-image: "/img/2018-4-25-istio-auto-injection-with-webhook/lion.jpg"
+image: ""
 publishDate: 2018-05-23
 tags:
     - Kubernetes

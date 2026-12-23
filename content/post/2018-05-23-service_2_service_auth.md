@@ -8,7 +8,7 @@ showonlyimage: false
 excerpt: "사용자로부터의 접근 요청 외에도, 마이크로서비스 애플리케이션 내의 각 마이크로서비스는 서로 많은 접근을 합니다. 애플리케이션 시스템 데이터의 민감도에 따라 시스템 내 마이크로서비스 접근에 대해서도 적절한 보안 제어가 필요합니다."
 author:     "Lionel.J"
 date:     2018-05-23T15:00:00
-image: "/img/2018-05-23-service_2_service_auth/background.jpg"
+image: ""
 publishDate: 2018-05-23T15:00:00
 tags:
     - Microservice

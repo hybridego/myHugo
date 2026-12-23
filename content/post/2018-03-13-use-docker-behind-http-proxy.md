@@ -5,7 +5,7 @@ subtitle:   ""
 description: "HTTP 프록시 뒤에서 Docker를 사용하는 방법"
 date:       2018-03-13 18:00:00
 author:     "Lionel.J"
-image: "/img/docker.jpg"
+image: ""
 publishDate: 2018-03-13 18:00:00
 tags:
     - Tips

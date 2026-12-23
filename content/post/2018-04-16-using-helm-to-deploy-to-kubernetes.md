@@ -5,7 +5,7 @@ subtitle:   ""
 description: "Helm을 사용하여 Kubernetes에 배포하는 방법"
 date:       2018-04-16 10:00:00
 author:     "Lionel.J"
-image: "/img/kubernetes.jpg"
+image: ""
 publishDate: 2018-04-16 10:00:00
 tags:
     - Kubernetes

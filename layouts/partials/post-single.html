@@ -1,0 +1,84 @@
+{{- $content := replaceRE `(?sU)^\s*<h1[^>]*>.*?</h1>` "" .Content 1 -}}
+{{- $catTerms := .GetTerms "categories" -}}
+{{- $readMinutes := .ReadingTime -}}
+{{- if lt $readMinutes 1 }}{{ $readMinutes = 1 }}{{ end -}}
+<article>
+    <div class="container">
+        <div class="row">
+            <div class="
+            col-lg-8 col-lg-offset-1
+            col-md-8 col-md-offset-1
+            col-sm-12
+            col-xs-12
+            post-container">
+                <header class="article-header">
+                    <nav class="article-breadcrumb" aria-label="경로">
+                        <a href="{{ "/" | relLangURL }}">홈</a>
+                        {{- with $catTerms }}
+                            {{- $cat := index . 0 }}
+                            <span aria-hidden="true">/</span>
+                            <a href="{{ $cat.RelPermalink }}">{{ $cat.LinkTitle }}</a>
+                        {{- else }}
+                            <span aria-hidden="true">/</span>
+                            <a href="{{ "post/" | relLangURL }}">전체 글</a>
+                        {{- end }}
+                    </nav>
+                    <h1>{{ .Title }}</h1>
+                    {{ with .Params.subtitle }}
+                    <p class="article-subtitle">{{ . }}</p>
+                    {{ end }}
+                    <p class="article-meta">
+                        <a class="article-author" href="{{ "about/" | relLangURL }}" rel="author">{{ .Params.author | default .Site.Params.author | default .Site.Title }}</a>
+                        <span aria-hidden="true">·</span>
+                        {{ partial "post-dates.html" . }}
+                        <span aria-hidden="true">·</span>
+                        <span class="article-reading-time">약 {{ $readMinutes }}분 읽기</span>
+                    </p>
+                    {{ with .GetTerms "tags" }}
+                    <ul class="article-tags" aria-label="글 태그">
+                        {{ range . }}
+                        <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
+                        {{ end }}
+                    </ul>
+                    {{ end }}
+                </header>
+
+                {{- if and (not (eq (.Param "showtoc") false)) (gt (len (findRE "<h[23][^>]*>" $content)) 2) }}
+                <details class="mobile-toc visible-xs-block visible-sm-block">
+                    <summary class="mobile-toc__summary">목차 펼치기</summary>
+                    <nav class="mobile-toc__nav" aria-label="글 목차">
+                        {{ .TableOfContents }}
+                    </nav>
+                </details>
+                {{- end }}
+
+                <div class="article-body">
+                    {{ $content | safeHTML }}
+                </div>
+
+                {{ partial "related-posts.html" . }}
+
+                {{ if or .PrevInSection .NextInSection }}
+                <nav class="post-navigation" aria-label="이전 및 다음 글">
+                    {{ with .PrevInSection }}
+                    <a class="post-navigation__link post-navigation__link--previous" href="{{ .RelPermalink }}" rel="prev">
+                        <span>이전 글</span>
+                        <strong>{{ .LinkTitle }}</strong>
+                    </a>
+                    {{ end }}
+                    {{ with .NextInSection }}
+                    <a class="post-navigation__link post-navigation__link--next" href="{{ .RelPermalink }}" rel="next">
+                        <span>다음 글</span>
+                        <strong>{{ .LinkTitle }}</strong>
+                    </a>
+                    {{ end }}
+                </nav>
+                {{ end }}
+
+                {{ partial "comments.html" . }}
+            </div>
+
+            {{ partial "sidebar.html" . }}
+        </div>
+    </div>
+</article>

@@ -1,0 +1,52 @@
+{{ define "header" }}
+{{- $bgImage := .Site.Params.header_image -}}
+{{- if .IsPage -}}
+    {{- with .Params.image -}}
+        {{- $isRemote := or (hasPrefix . "https://") (hasPrefix . "http://") -}}
+        {{- $cleanPath := strings.TrimPrefix "/" . -}}
+        {{- if or $isRemote (fileExists (printf "static/%s" $cleanPath)) -}}
+            {{- $bgImage = . -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+<header class="intro-header intro-header--compact{{ if eq .Params.headerstyle "text" }} style-text{{ end }}" style="background-image: url('{{ $bgImage | relURL }}')">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="site-heading">
+                    <p class="site-title"><a href="{{ "/" | relLangURL }}">{{ .Site.Title }}</a></p>
+                    <span class="subheading">{{ .Site.Params.slogan }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+{{ end }}
+
+{{ define "main" }}
+{{ if .IsPage }}
+    {{ partial "post-single.html" . }}
+{{ else }}
+    {{- $pages := where .RegularPages "Section" "post" -}}
+    {{- $paginator := .Paginate $pages.ByDate.Reverse -}}
+    <div data-pagefind-ignore="all" class="container">
+        <div class="row">
+            <div class="
+                col-lg-8 col-lg-offset-1
+                col-md-8 col-md-offset-1
+                col-sm-12
+                col-xs-12
+                post-container
+            ">
+                <header class="page-header-editorial">
+                    <h1>전체 글</h1>
+                    <p class="page-header-editorial__meta">총 {{ len $pages }}편의 기술 기록</p>
+                </header>
+                {{ partial "post_list.html" . }}
+                {{ partial "pagination.html" . }}
+            </div>
+            {{ partial "sidebar.html" . }}
+        </div>
+    </div>
+{{ end }}
+{{ end }}

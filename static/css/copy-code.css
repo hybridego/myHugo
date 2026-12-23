@@ -4,8 +4,8 @@
 
 .code-toolbar {
     position: absolute;
-    top: 0.5em;
-    right: 0.5em;
+    top: 0.55em;
+    right: 0.55em;
     opacity: 0;
     z-index: 1;
     transition: opacity 180ms ease-out;
@@ -16,16 +16,23 @@
     opacity: 1;
 }
 
+@media (hover: none) {
+    .code-toolbar {
+        opacity: 0.92;
+    }
+}
+
 .copy-code-button {
     min-width: 44px;
     min-height: 44px;
     color: var(--surface);
-    background: var(--ink);
-    border: 1px solid color-mix(in oklch, var(--surface) 20%, transparent);
-    border-radius: 2px;
+    background: oklch(28% 0.02 250 / 0.88);
+    border: 1px solid color-mix(in oklch, var(--surface) 22%, transparent);
+    border-radius: 6px;
     padding: 0.5em 0.8em;
     cursor: pointer;
     font-size: 0.9em;
+    transition: background-color 160ms ease-out;
 }
 
 .copy-code-button:hover,
@@ -35,7 +42,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .code-toolbar {
+    .code-toolbar,
+    .copy-code-button {
         transition: none;
     }
 }

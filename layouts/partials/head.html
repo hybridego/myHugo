@@ -1,159 +1,391 @@
 <head>
-    {{ $brandTitle := .Site.Params.title | default .Site.Title }}
-    {{ $siteTitle := .Site.Params.SEOTitle | default $brandTitle }}
-    {{ $pageTitle := .Title | default $brandTitle }}
-    {{ $metaTitle := $siteTitle }}
-    {{ if not .IsHome }}
-        {{ $metaTitle = printf "%s | %s" $pageTitle $brandTitle }}
-    {{ end }}
-    {{ $descriptionLength := .Site.Params.descriptionLength | default 80 }}
-    {{ $description := .Params.description | default .Description | default .Summary | default .Site.Params.description | plainify | truncate $descriptionLength }}
-    {{ $authorName := .Params.author | default .Site.Params.author | default "Lionel.J" }}
-    {{ $languageCode := .Site.Language.Locale | default .Site.Language.Lang | default "ko-kr" }}
-    {{ $keywords := slice }}
-    {{ range .Keywords }}
-        {{ $keywords = $keywords | append . }}
-    {{ end }}
-    {{ range .GetTerms "tags" }}
-        {{ $keywords = $keywords | append .LinkTitle }}
-    {{ end }}
-    {{ range .GetTerms "categories" }}
-        {{ $keywords = $keywords | append .LinkTitle }}
-    {{ end }}
-    {{ $keywordText := .Site.Params.keyword }}
-    {{ if gt (len $keywords) 0 }}
-        {{ $keywordText = delimit (uniq $keywords) ", " }}
-    {{ end }}
-    {{ $image := "" }}
-    {{ with .Params.thumbnail }}
-        {{ $image = (. | absURL) }}
-    {{ else }}
-        {{ with .Params.image }}
-            {{ $image = (. | absURL) }}
-        {{ else }}
-            {{ with .Site.Params.header_image }}
-                {{ $image = (. | absURL) }}
-            {{ end }}
-        {{ end }}
-    {{ end }}
-    {{ $ogType := "website" }}
-    {{ if .IsPage }}
-        {{ $ogType = "article" }}
-    {{ end }}
+    {{- $brandTitle := .Site.Params.title | default .Site.Title -}}
+    {{- $siteTitle := .Site.Params.SEOTitle | default $brandTitle -}}
+    {{- $authorName := .Params.author | default .Site.Params.author | default "Lionel.J" -}}
+    {{- $languageCode := .Site.Language.Locale | default "ko-KR" -}}
+    {{- $descriptionLength := .Site.Params.descriptionLength | default 160 -}}
+    {{- $isPost := and .IsPage (eq .Section "post") -}}
+    {{- $isAbout := eq .RelPermalink "/about/" -}}
+    {{- $isSearch := eq .Section "search" -}}
+    {{- $is404 := eq .Kind "404" -}}
+    {{- $isThinTag := and (eq .Kind "term") (eq .Data.Singular "tag") (le (len .Pages) 1) -}}
+
+    {{- /* Page Title & Meta Title */ -}}
+    {{- $pageTitle := .Title | default $brandTitle -}}
+    {{- $metaTitle := $siteTitle -}}
+    {{- if $is404 -}}
+        {{- $pageTitle = "페이지를 찾을 수 없습니다" -}}
+        {{- $metaTitle = printf "%s | %s" $pageTitle $brandTitle -}}
+    {{- else if $isSearch -}}
+        {{- $pageTitle = "검색" -}}
+        {{- $metaTitle = printf "검색 | %s" $brandTitle -}}
+    {{- else if and (eq .Kind "taxonomy") (eq .Data.Plural "tags") -}}
+        {{- $pageTitle = "태그 목록" -}}
+        {{- $metaTitle = printf "태그 목록 | %s" $brandTitle -}}
+    {{- else if and (eq .Kind "taxonomy") (eq .Data.Plural "categories") -}}
+        {{- $pageTitle = "카테고리 목록" -}}
+        {{- $metaTitle = printf "카테고리 목록 | %s" $brandTitle -}}
+    {{- else if and (eq .Kind "term") (eq .Data.Singular "category") -}}
+        {{- $pageTitle = printf "%s 카테고리" .Title -}}
+        {{- $metaTitle = printf "%s 카테고리 글 모음 | %s" .Title $brandTitle -}}
+    {{- else if and (eq .Kind "term") (eq .Data.Singular "tag") -}}
+        {{- $pageTitle = printf "%s 태그" .Title -}}
+        {{- $metaTitle = printf "%s 태그 글 모음 | %s" .Title $brandTitle -}}
+    {{- else if and (eq .Kind "section") (eq .Section "post") -}}
+        {{- $pageTitle = "전체 글" -}}
+        {{- $metaTitle = printf "전체 글 | %s" $brandTitle -}}
+    {{- else if not .IsHome -}}
+        {{- $metaTitle = printf "%s | %s" $pageTitle $brandTitle -}}
+    {{- end -}}
+
+    {{- /* Pagination-aware title & canonical for Home, Post section, and Term pages */ -}}
+    {{- $paginator := false -}}
+    {{- if .IsHome -}}
+        {{- $paginator = .Paginate (where (where .Site.Pages "Type" "post") "IsPage" true) -}}
+    {{- else if or (and (eq .Kind "section") (eq .Section "post")) (eq .Kind "term") -}}
+        {{- $paginator = .Paginator -}}
+    {{- end -}}
+    {{- $canonicalURL := .Permalink -}}
+    {{- if $paginator -}}
+        {{- $canonicalURL = $paginator.URL | absURL -}}
+        {{- if gt $paginator.PageNumber 1 -}}
+            {{- $metaTitle = printf "%s (%d페이지)" $metaTitle $paginator.PageNumber -}}
+        {{- end -}}
+    {{- end -}}
+
+    {{- /* Meta Description (clean single-line, unique per page type) */ -}}
+    {{- $rawDesc := .Description -}}
+    {{- if not $rawDesc -}}
+        {{- if $is404 -}}
+            {{- $rawDesc = "요청하신 페이지를 찾을 수 없습니다. Lionel Blog 홈 또는 검색에서 원하는 기술 글을 찾아보세요." -}}
+        {{- else if $isSearch -}}
+            {{- $rawDesc = "Lionel Blog의 리눅스, 임베디드, Rust, Kubernetes, AI 기술 글을 검색합니다." -}}
+        {{- else if and (eq .Kind "taxonomy") (eq .Data.Plural "tags") -}}
+            {{- $rawDesc = printf "Lionel Blog에 등록된 전체 %d개 주제 태그 목록입니다." (len .Data.Terms) -}}
+        {{- else if and (eq .Kind "taxonomy") (eq .Data.Plural "categories") -}}
+            {{- $rawDesc = printf "Lionel Blog의 %d개 기술 카테고리별 글 모음입니다." (len .Data.Terms) -}}
+        {{- else if and (eq .Kind "term") (eq .Data.Singular "category") -}}
+            {{- $rawDesc = printf "Lionel Blog의 %s 카테고리에 수록된 기술 글 %d편을 모아봅니다." .Title (len .Pages) -}}
+        {{- else if and (eq .Kind "term") (eq .Data.Singular "tag") -}}
+            {{- $rawDesc = printf "Lionel Blog에서 %s 태그가 붙은 글 %d편을 모아봅니다." .Title (len .Pages) -}}
+        {{- else if and (eq .Kind "section") (eq .Section "post") -}}
+            {{- $rawDesc = printf "Lionel Blog의 전체 기술 블로그 글 %d편 목록입니다." (len .RegularPages) -}}
+        {{- else if .Summary -}}
+            {{- $rawDesc = .Summary -}}
+        {{- else -}}
+            {{- $rawDesc = .Site.Params.description -}}
+        {{- end -}}
+    {{- end -}}
+    {{- $description := $rawDesc | plainify | replaceRE "\\s+" " " | strings.TrimSpace | truncate $descriptionLength -}}
+
+    {{- /* Keywords */ -}}
+    {{- $keywords := slice -}}
+    {{- range .Keywords -}}
+        {{- $keywords = $keywords | append . -}}
+    {{- end -}}
+    {{- range .GetTerms "tags" -}}
+        {{- $keywords = $keywords | append .LinkTitle -}}
+    {{- end -}}
+    {{- range .GetTerms "categories" -}}
+        {{- $keywords = $keywords | append .LinkTitle -}}
+    {{- end -}}
+    {{- $keywordText := .Site.Params.keyword -}}
+    {{- if gt (len $keywords) 0 -}}
+        {{- $keywordText = delimit (uniq $keywords) ", " -}}
+    {{- end -}}
+
+    {{- /* Robots directive */ -}}
+    {{- $robotsContent := "index, follow, max-image-preview:large, max-snippet:-1" -}}
+    {{- if or .Params.noindex $is404 -}}
+        {{- $robotsContent = "noindex, nofollow" -}}
+    {{- else if or $isSearch $isThinTag -}}
+        {{- $robotsContent = "noindex, follow" -}}
+    {{- end -}}
+
+    {{- /* Validated OG / Social Image (zero 404 images!) */ -}}
+    {{- $defaultOgImage := .Site.Params.og_image | default .Site.Params.header_image -}}
+    {{- $ogImage := "" -}}
+    {{- $ogIsDefault := false -}}
+    {{- $candidates := slice -}}
+    {{- with .Params.thumbnail }}{{ $candidates = $candidates | append . }}{{ end -}}
+    {{- with .Params.image }}{{ $candidates = $candidates | append . }}{{ end -}}
+    {{- range $candidates -}}
+        {{- if not $ogImage -}}
+            {{- $isRemote := or (hasPrefix . "https://") (hasPrefix . "http://") -}}
+            {{- $cleanPath := strings.TrimPrefix "/" . -}}
+            {{- if or $isRemote (fileExists (printf "static/%s" $cleanPath)) -}}
+                {{- $ogImage = (. | absURL) -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- if not $ogImage -}}
+        {{- with $defaultOgImage -}}
+            {{- $ogImage = (. | absURL) -}}
+            {{- $ogIsDefault = true -}}
+        {{- end -}}
+    {{- end -}}
+
+    {{- $ogType := "website" -}}
+    {{- if $isPost -}}
+        {{- $ogType = "article" -}}
+    {{- else if $isAbout -}}
+        {{- $ogType = "profile" -}}
+    {{- end -}}
 
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="naver-site-verification" content="07b042830ff8f5401fcc1c159e6beb821ffce312" />
+    <meta name="theme-color" content="#f9f6f0">
 
     <title>{{ $metaTitle }}</title>
     <meta name="title" content="{{ $metaTitle }}">
     <meta name="description" content="{{ $description }}">
     <meta name="author" content="{{ $authorName }}">
-    <meta name="robots" content="{{ if .Params.noindex }}noindex, nofollow{{ else }}index, follow{{ end }}">
+    <meta name="robots" content="{{ $robotsContent }}">
     <meta name="keywords" content="{{ $keywordText }}">
-    <link rel="canonical" href="{{ .Permalink }}">
-    {{ with .OutputFormats.Get "RSS" }}
-    <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $brandTitle }}">
-    {{ end }}
+    {{- if not $is404 }}
+    <link rel="canonical" href="{{ $canonicalURL }}">
+    {{- if $paginator }}
+        {{- if $paginator.HasPrev }}
+    <link rel="prev" href="{{ $paginator.Prev.URL | absURL }}">
+        {{- end }}
+        {{- if $paginator.HasNext }}
+    <link rel="next" href="{{ $paginator.Next.URL | absURL }}">
+        {{- end }}
+    {{- end }}
+    {{- end }}
 
-    <!-- start ogp -->
+    {{- $rssOutput := .OutputFormats.Get "RSS" | default (.Site.Home.OutputFormats.Get "RSS") -}}
+    {{- with $rssOutput }}
+    <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ $brandTitle }} RSS Feed">
+    {{- end }}
+    {{- with .Site.Home.OutputFormats.Get "LLMS" }}
+    <link rel="alternate" type="text/plain" href="{{ .Permalink }}" title="{{ $brandTitle }} LLMs.txt">
+    {{- end }}
+
+    <!-- Open Graph / Social -->
     <meta property="og:site_name" content="{{ $brandTitle }}">
     <meta property="og:type" content="{{ $ogType }}">
     <meta property="og:title" content="{{ $metaTitle }}">
     <meta property="og:description" content="{{ $description }}">
-    <meta property="og:url" content="{{ .Permalink }}">
+    <meta property="og:url" content="{{ $canonicalURL }}">
     <meta property="og:locale" content="{{ replace $languageCode "-" "_" }}">
-    {{ with $image }}
+    {{- with $ogImage }}
     <meta property="og:image" content="{{ . }}">
+    {{- if $ogIsDefault }}
+        {{- with $.Site.Params.og_image_width }}<meta property="og:image:width" content="{{ . }}">{{ end }}
+        {{- with $.Site.Params.og_image_height }}<meta property="og:image:height" content="{{ . }}">{{ end }}
+    {{- end }}
     <meta property="og:image:alt" content="{{ $pageTitle }}">
-    {{ end }}
-    {{ if .IsPage }}
+    {{- end }}
+    {{- if $isPost }}
     <meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
     <meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
-    <meta property="article:author" content="{{ $authorName }}">
-    {{ with .Section }}
-    <meta property="article:section" content="{{ . }}">
-    {{ end }}
-    {{ range .GetTerms "tags" }}
+    <meta property="article:author" content="{{ "about/" | absURL }}">
+    {{- range .GetTerms "categories" }}
+    <meta property="article:section" content="{{ .LinkTitle }}">
+    {{- end }}
+    {{- range .GetTerms "tags" }}
     <meta property="article:tag" content="{{ .LinkTitle }}">
-    {{ end }}
-    {{ end }}
-    <meta name="twitter:card" content="{{ if $image }}summary_large_image{{ else }}summary{{ end }}">
+    {{- end }}
+    {{- end }}
+    <meta name="twitter:card" content="{{ if $ogImage }}summary_large_image{{ else }}summary{{ end }}">
     <meta name="twitter:title" content="{{ $metaTitle }}">
     <meta name="twitter:description" content="{{ $description }}">
-    {{ with .Site.Params.social.twitter_handle }}
+    {{- with .Site.Params.social.twitter_handle }}
     <meta name="twitter:site" content="{{ . }}">
     <meta name="twitter:creator" content="{{ . }}">
-    {{ end }}
-    {{ with $image }}
+    {{- end }}
+    {{- with $ogImage }}
     <meta name="twitter:image" content="{{ . }}">
     <meta name="twitter:image:alt" content="{{ $pageTitle }}">
-    {{ end }}
-    <!-- end ogp -->
+    {{- end }}
 
     <link rel="icon" href="{{ "img/favicon.png" | relURL }}" type="image/png" sizes="128x128">
-    {{ $headerImage := .Params.image | default .Site.Params.header_image }}
-    {{ with $headerImage }}
-    {{ $headerPath := strings.TrimPrefix "/" . }}
-    {{ $isRemote := or (hasPrefix . "https://") (hasPrefix . "http://") }}
-    {{ if and (not (eq $.Layout "post")) (or $isRemote (fileExists (printf "static/%s" $headerPath))) }}
+    {{- $headerImage := .Site.Params.header_image -}}
+    {{- with .Params.image -}}
+        {{- $isRemote := or (hasPrefix . "https://") (hasPrefix . "http://") -}}
+        {{- $cleanPath := strings.TrimPrefix "/" . -}}
+        {{- if or $isRemote (fileExists (printf "static/%s" $cleanPath)) -}}
+            {{- $headerImage = . -}}
+        {{- end -}}
+    {{- end -}}
+    {{- with $headerImage }}
     <link rel="preload" as="image" href="{{ . | relURL }}" fetchpriority="high">
-    {{ end }}
-    {{ end }}
+    {{- end }}
 
-    {{ $searchUrl := printf "%ssearch/?q={search_term_string}" .Site.BaseURL }}
-    {{ $potentialAction := dict "@type" "SearchAction" "target" $searchUrl "query-input" "required name=search_term_string" }}
-    {{ $schema := dict "@context" "https://schema.org" "@type" "WebSite" "name" $brandTitle "url" .Site.BaseURL "description" $description "keywords" $keywordText "inLanguage" $languageCode "potentialAction" $potentialAction }}
-    {{ if .IsPage }}
-        {{ $schema = dict "@context" "https://schema.org" "@type" "BlogPosting" "headline" $pageTitle "description" $description "url" .Permalink "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00") "author" (dict "@type" "Person" "name" $authorName) "publisher" (dict "@type" "Person" "name" $authorName) "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "image" $image "keywords" $keywordText "inLanguage" $languageCode }}
-    {{ end }}
-    <script type="application/ld+json">{{ $schema | jsonify | safeJS }}</script>
-    {{ if .IsPage }}
-    {{ $breadcrumbList := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" .Site.BaseURL) }}
-    {{ with .Section }}
-        {{ $breadcrumbList = $breadcrumbList | append (dict "@type" "ListItem" "position" 2 "name" (. | title) "item" (printf "%s%s/" $.Site.BaseURL .)) }}
-        {{ $breadcrumbList = $breadcrumbList | append (dict "@type" "ListItem" "position" 3 "name" $pageTitle "item" $.Permalink) }}
-    {{ else }}
-        {{ $breadcrumbList = $breadcrumbList | append (dict "@type" "ListItem" "position" 2 "name" $pageTitle "item" $.Permalink) }}
-    {{ end }}
-    {{ $breadcrumbSchema := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $breadcrumbList }}
-    <script type="application/ld+json">{{ $breadcrumbSchema | jsonify | safeJS }}</script>
-    {{ end }}
+    {{- /* Structured Data (@graph JSON-LD for SEO + GEO / E-E-A-T) */ -}}
+    {{- if not $is404 -}}
+        {{- $baseURL := .Site.BaseURL -}}
+        {{- $personId := printf "%s#person" $baseURL -}}
+        {{- $websiteId := printf "%s#website" $baseURL -}}
+        {{- $sameAs := slice -}}
+        {{- with .Site.Params.social.github }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+        {{- with .Site.Params.social.linkedin }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+        {{- with .Site.Params.social.twitter }}{{ $sameAs = $sameAs | append . }}{{ end -}}
+        {{- range .Site.Params.friend_link }}{{ $sameAs = $sameAs | append .href }}{{ end -}}
+
+        {{- $personNode := dict
+            "@type" "Person"
+            "@id" $personId
+            "name" $authorName
+            "alternateName" (slice "전호철" "HoChul Jeon" "hybridego")
+            "url" ("about/" | absURL)
+            "image" ("img/red_panda_avatar.webp" | absURL)
+            "jobTitle" "Embedded Systems & Linux Software Engineer"
+            "description" .Site.Params.sidebar_about_description
+            "knowsAbout" (slice "Linux" "Embedded Systems" "Android BSP" "C++" "Rust" "Go" "Docker" "Kubernetes" "Istio" "PipeWire" "PulseAudio" "AI Agents")
+            "sameAs" $sameAs
+        -}}
+
+        {{- $searchUrl := printf "%ssearch/?q={search_term_string}" $baseURL -}}
+        {{- $websiteNode := dict
+            "@type" "WebSite"
+            "@id" $websiteId
+            "name" $brandTitle
+            "url" $baseURL
+            "description" .Site.Params.description
+            "inLanguage" $languageCode
+            "publisher" (dict "@id" $personId)
+            "author" (dict "@id" $personId)
+            "potentialAction" (dict
+                "@type" "SearchAction"
+                "target" (dict "@type" "EntryPoint" "urlTemplate" $searchUrl)
+                "query-input" "required name=search_term_string"
+            )
+        -}}
+
+        {{- $graph := slice $websiteNode $personNode -}}
+
+        {{- if .IsHome -}}
+            {{- $blogNode := dict
+                "@type" "Blog"
+                "@id" (printf "%s#blog" $baseURL)
+                "name" $brandTitle
+                "url" $baseURL
+                "description" $description
+                "inLanguage" $languageCode
+                "author" (dict "@id" $personId)
+                "publisher" (dict "@id" $personId)
+                "isPartOf" (dict "@id" $websiteId)
+            -}}
+            {{- $graph = $graph | append $blogNode -}}
+        {{- else if $isPost -}}
+            {{- $aboutTerms := slice -}}
+            {{- range .GetTerms "tags" -}}
+                {{- $aboutTerms = $aboutTerms | append (dict "@type" "Thing" "name" .LinkTitle "url" .Permalink) -}}
+            {{- end -}}
+            {{- $articleSection := "Tech" -}}
+            {{- $catTerms := .GetTerms "categories" -}}
+            {{- if gt (len $catTerms) 0 -}}
+                {{- $articleSection = (index $catTerms 0).LinkTitle -}}
+            {{- end -}}
+            {{- $readMinutes := .ReadingTime -}}
+            {{- if lt $readMinutes 1 }}{{ $readMinutes = 1 }}{{ end -}}
+            {{- $postNode := dict
+                "@type" "BlogPosting"
+                "@id" (printf "%s#article" .Permalink)
+                "headline" .Title
+                "description" $description
+                "url" .Permalink
+                "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
+                "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
+                "author" (dict "@id" $personId)
+                "publisher" (dict "@id" $personId)
+                "isPartOf" (dict "@id" $websiteId)
+                "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+                "image" $ogImage
+                "articleSection" $articleSection
+                "keywords" $keywordText
+                "wordCount" .WordCount
+                "timeRequired" (printf "PT%dM" $readMinutes)
+                "inLanguage" $languageCode
+            -}}
+            {{- if gt (len $aboutTerms) 0 -}}
+                {{- $postNode = merge $postNode (dict "about" $aboutTerms) -}}
+            {{- end -}}
+            {{- $graph = $graph | append $postNode -}}
+
+            {{- $breadcrumbItems := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $baseURL) -}}
+            {{- if gt (len $catTerms) 0 -}}
+                {{- $firstCat := index $catTerms 0 -}}
+                {{- $breadcrumbItems = $breadcrumbItems | append (dict "@type" "ListItem" "position" 2 "name" $firstCat.LinkTitle "item" $firstCat.Permalink) -}}
+                {{- $breadcrumbItems = $breadcrumbItems | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}
+            {{- else -}}
+                {{- $breadcrumbItems = $breadcrumbItems | append (dict "@type" "ListItem" "position" 2 "name" "Posts" "item" ("post/" | absURL)) -}}
+                {{- $breadcrumbItems = $breadcrumbItems | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}
+            {{- end -}}
+            {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $breadcrumbItems) -}}
+        {{- else if $isAbout -}}
+            {{- $profileNode := dict
+                "@type" "ProfilePage"
+                "@id" (printf "%s#profilepage" .Permalink)
+                "name" $metaTitle
+                "description" $description
+                "url" .Permalink
+                "inLanguage" $languageCode
+                "isPartOf" (dict "@id" $websiteId)
+                "mainEntity" (dict "@id" $personId)
+            -}}
+            {{- if not .Lastmod.IsZero -}}
+                {{- $profileNode = merge $profileNode (dict "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")) -}}
+            {{- end -}}
+            {{- $graph = $graph | append $profileNode -}}
+            {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" (slice
+                (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $baseURL)
+                (dict "@type" "ListItem" "position" 2 "name" "About" "item" .Permalink)
+            )) -}}
+        {{- else -}}
+            {{- $collectionNode := dict
+                "@type" "CollectionPage"
+                "@id" (printf "%s#webpage" .Permalink)
+                "name" $pageTitle
+                "description" $description
+                "url" .Permalink
+                "inLanguage" $languageCode
+                "isPartOf" (dict "@id" $websiteId)
+            -}}
+            {{- $graph = $graph | append $collectionNode -}}
+            {{- $breadcrumbItems := slice (dict "@type" "ListItem" "position" 1 "name" "Home" "item" $baseURL) -}}
+            {{- if eq .Kind "term" -}}
+                {{- $parentName := cond (eq .Data.Singular "category") "Categories" "Tags" -}}
+                {{- $parentUrl := cond (eq .Data.Singular "category") ("categories/" | absURL) ("tags/" | absURL) -}}
+                {{- $breadcrumbItems = $breadcrumbItems | append (dict "@type" "ListItem" "position" 2 "name" $parentName "item" $parentUrl) -}}
+                {{- $breadcrumbItems = $breadcrumbItems | append (dict "@type" "ListItem" "position" 3 "name" .Title "item" .Permalink) -}}
+            {{- else -}}
+                {{- $breadcrumbItems = $breadcrumbItems | append (dict "@type" "ListItem" "position" 2 "name" $pageTitle "item" .Permalink) -}}
+            {{- end -}}
+            {{- $graph = $graph | append (dict "@type" "BreadcrumbList" "itemListElement" $breadcrumbItems) -}}
+        {{- end -}}
+
+        {{- $schemaDoc := dict "@context" "https://schema.org" "@graph" $graph -}}
+    <script type="application/ld+json">{{ $schemaDoc | jsonify | safeJS }}</script>
+    {{- end }}
 
     {{ if .Site.Params.disqus_proxy }}
     <link rel="stylesheet" href="{{ "css/iDisqus.min.css" | relURL }}"/>
     {{ end }}
-    
+
     <!-- Bootstrap Core CSS -->
     <link rel="stylesheet" href="{{ "css/bootstrap.min.css" | relURL }}">
 
     <!-- Clean White theme CSS -->
     <link rel="stylesheet" href="{{ "css/hugo-theme-cleanwhite.min.css" | relURL }}">
 
-    <!-- zangshang CSS -->
-    <link rel="stylesheet" href="{{ "css/zanshang.css" | relURL }}">
-
-    <!-- Custom Fonts -->
+    <!-- Custom Fonts / Icons -->
     <link rel="stylesheet" href="{{ "css/font-awesome.all.min.css" | relURL }}">
 
-    <!--  Custom CSS  -->
+    <!-- Custom CSS -->
     {{ range .Site.Params.custom_css -}}
     <link rel="stylesheet" href="{{ . | relURL }}">
     {{- end }}
-
-    {{ if eq .Layout "post" }}
-    <!-- Legacy post interactions. Modern page layouts do not need this stack. -->
-    <script src="{{ "js/jquery.min.js" | relURL }}" defer></script>
-    <script src="{{ "js/bootstrap.min.js" | relURL }}" defer></script>
-    <script src="{{ "js/hux-blog.min.js" | relURL }}" defer></script>
-    {{ end }}
 
     <!-- Custom JS -->
     {{ range .Site.Params.custom_js }}
     <script src="{{ . | relURL }}" defer></script>
     {{ end }}
-    
+
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2995694833554782"
      crossorigin="anonymous"></script>
 

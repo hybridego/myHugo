@@ -1,14 +1,14 @@
 <!-- Navigation -->
-{{ if or (eq .Params.navstyle "invert") (eq .Params.headerstyle "text")  }}
-<nav class="navbar navbar-default navbar-custom navbar-fixed-top invert">
+{{ if or (eq .Params.navstyle "invert") (eq .Params.headerstyle "text") }}
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top invert" aria-label="주요 메뉴">
 {{ else }}
-<nav class="navbar navbar-default navbar-custom navbar-fixed-top">
+<nav class="navbar navbar-default navbar-custom navbar-fixed-top" aria-label="주요 메뉴">
 {{ end }}
     <div class="container-fluid">
         <!-- Brand and toggle get grouped for better mobile display -->
         <div class="navbar-header page-scroll">
             <button type="button" class="navbar-toggle" aria-controls="huxblog_navbar" aria-expanded="false">
-                <span class="sr-only">Toggle navigation</span>
+                <span class="sr-only">메뉴 열기</span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
                 <span class="icon-bar"></span>
@@ -16,41 +16,39 @@
             <a class="navbar-brand" href="{{ "/" | relLangURL }}">{{ .Site.Title }}</a>
         </div>
 
-        <!-- Collect the nav links, forms, and other content for toggling -->
-        <!-- Known Issue, found by Hux:
-            <nav>'s height woule be hold on by its content.
-            so, when navbar scale out, the <nav> will cover tags.
-            also mask any touch event of tags, unfortunately.
-        -->
         <div id="huxblog_navbar">
             <div class="navbar-collapse">
                 <ul class="nav navbar-nav navbar-right">
+                    {{- $currentURL := .RelPermalink -}}
                     <li>
-                        <a href="{{ "/" | relLangURL }}">All Posts</a>
+                        <a href="{{ "/" | relLangURL }}"{{ if .IsHome }} aria-current="page"{{ end }}>All Posts</a>
                     </li>
                     {{ if not .Site.Params.omit_categories }}
                         {{ range $name, $taxonomy := .Site.Taxonomies.categories }}
+                        {{- $catURL := printf "%s%s/" ("categories/" | relLangURL) ($name | urlize) -}}
                         <li>
-                            <a href="{{ "categories/" | relLangURL }}{{ $name | urlize }}/">{{ $name }}</a>
+                            <a href="{{ $catURL }}"{{ if eq $currentURL $catURL }} aria-current="page"{{ end }}>{{ $name }}</a>
                         </li>
                         {{ end }}
                     {{ end }}
-                    
-		    {{ range .Site.Params.additional_menus }}
-                        <li><a href="{{ .href | relLangURL }}">{{ .title }}</a></li>
+
+                    {{ range .Site.Params.additional_menus }}
+                        {{- $menuURL := .href | relLangURL -}}
+                        <li>
+                            <a href="{{ $menuURL }}"{{ if eq $currentURL $menuURL }} aria-current="page"{{ end }}>{{ .title }}</a>
+                        </li>
                     {{ end }}
-		            <li>
-		            <a href="{{ "search" | relURL }}" aria-label="검색"><i class="fa fa-search" aria-hidden="true"></i></a>
-		           </li>
+                    <li>
+                        <a href="{{ "search/" | relURL }}" aria-label="검색"{{ if eq .Section "search" }} aria-current="page"{{ end }}><i class="fa fa-search" aria-hidden="true"></i></a>
+                    </li>
                 </ul>
             </div>
         </div>
-        <!-- /.navbar-collapse -->
     </div>
-    <!-- /.container -->
 </nav>
 <script>
     (() => {
+        const nav = document.querySelector('.navbar-custom');
         const toggle = document.querySelector('.navbar-toggle');
         const navbar = document.querySelector('#huxblog_navbar');
         const collapse = document.querySelector('.navbar-collapse');
@@ -98,6 +96,12 @@
             setOpen(!navbar.classList.contains('in'));
         });
 
+        document.addEventListener('click', (event) => {
+            if (mobileQuery.matches && navbar.classList.contains('in') && nav && !nav.contains(event.target)) {
+                setOpen(false);
+            }
+        });
+
         document.addEventListener('keydown', (event) => {
             if (event.key === 'Escape' && navbar.classList.contains('in')) {
                 setOpen(false);
@@ -112,39 +116,29 @@
         }
         syncViewport();
 
-        const header = document.querySelector('.navbar-custom');
-        const catalog = document.querySelector('.side-catalog');
-        const intro = document.querySelector('.intro-header .container');
         let previousTop = window.scrollY;
         let scrollScheduled = false;
 
         const updateScrollState = () => {
             scrollScheduled = false;
-            if (!header) return;
+            if (!nav) return;
 
             if (window.innerWidth <= 1170) {
-                header.classList.remove('is-fixed', 'is-visible');
-                catalog?.classList.remove('fixed');
+                nav.classList.remove('is-fixed', 'is-visible');
                 return;
             }
 
             const currentTop = window.scrollY;
-            const headerHeight = header.getBoundingClientRect().height;
+            const headerHeight = nav.getBoundingClientRect().height;
             if (currentTop < previousTop) {
-                if (currentTop > 0 && header.classList.contains('is-fixed')) {
-                    header.classList.add('is-visible');
+                if (currentTop > 0 && nav.classList.contains('is-fixed')) {
+                    nav.classList.add('is-visible');
                 } else {
-                    header.classList.remove('is-visible', 'is-fixed');
+                    nav.classList.remove('is-visible', 'is-fixed');
                 }
             } else {
-                header.classList.remove('is-visible');
-                if (currentTop > headerHeight) header.classList.add('is-fixed');
-            }
-
-            if (catalog) {
-                catalog.style.display = 'block';
-                const bannerHeight = intro?.getBoundingClientRect().height ?? 0;
-                catalog.classList.toggle('fixed', currentTop > bannerHeight + 41);
+                nav.classList.remove('is-visible');
+                if (currentTop > headerHeight) nav.classList.add('is-fixed');
             }
             previousTop = currentTop;
         };

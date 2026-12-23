@@ -8,7 +8,7 @@ publishDate: 2025-06-13
 image: ""
 tags: [go, golang, hugo, github, github actions, github.io, blog]
 categories: [ Tech ]
-URL: "/2025/06/13/Unicast_Broadcast_Multicast_SubnetMask"
+URL: "/2025/05/30/hugo-install/"
 draft: false
 ---
 

@@ -5,7 +5,7 @@ excerpt: Istio v1alpha3 라우팅 API 및 설계 원칙 소개
 description: Istio v1alpha3 라우팅 API 및 설계 원칙 소개
 date: 2018-06-04
 author: Lionel.J
-image: "/img/2018-06-04-introducing-the-istio-v1alpha3-routing-api/background.jpg"
+image: ""
 publishDate: 2018-06-04
 tags:
     - Istio

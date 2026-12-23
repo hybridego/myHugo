@@ -11,7 +11,7 @@ categories: Tech
 draft: false
 URL: "/2025/07/04/Buildroot-package-version-up/"
 ---
-# buildroot version 변경하는 방법
+## buildroot version 변경하는 방법
 
 ```
 make nt98567_buildroot_defconfig
@@ -39,7 +39,7 @@ $(eval $(host-virtual-package))
 pkg-config --modversion zlib
 ```
 
-# sha256 hash값 구하기
+## sha256 hash값 구하기
 ```
 sha256sum 파일이름
 ```

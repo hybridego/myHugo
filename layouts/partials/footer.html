@@ -3,340 +3,140 @@
     <div class="container">
         <div class="row">
             <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
-                <ul class="list-inline text-center">
+                <ul class="list-inline text-center footer-social" role="list">
                     {{ with .Site.Params.social.email }}
                     <li>
                         <a href="mailto:{{ . }}" aria-label="이메일 보내기">
-                            <span class="fa-stack fa-lg">
+                            <span class="fa-stack fa-lg" aria-hidden="true">
                                 <i class="fas fa-circle fa-stack-2x"></i>
                                 <i class="fas fa-envelope fa-stack-1x fa-inverse"></i>
                             </span>
                         </a>
                     </li>
-		           {{ end }}
+                    {{ end }}
                     {{ with .Site.Params.social.twitter }}
                     <li>
-                        <a href="{{ . }}" aria-label="X 프로필">
-                            <span class="fa-stack fa-lg">
+                        <a target="_blank" rel="noopener noreferrer" href="{{ . }}" aria-label="X 프로필">
+                            <span class="fa-stack fa-lg" aria-hidden="true">
                                 <i class="fas fa-circle fa-stack-2x"></i>
                                 <i class="fab fa-twitter fa-stack-1x fa-inverse"></i>
                             </span>
                         </a>
                     </li>
                     {{ end }}
-                    {{ with .Site.Params.social.zhihu }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab  fa-stack-1x fa-inverse">知</i>
-                            </span>
-                        </a>
-                    </li>
-		            {{ end }}
-                    {{ with .Site.Params.social.weibo }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-weibo fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-		           {{ end }}
-                    {{ with .Site.Params.social.facebook }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-facebook fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-		           {{ end }}
-
-		            <!-- Huabing: add wechat QR code link -->
                     {{ with .Site.Params.social.wechat }}
                     <li>
-                        <a target="_blank" rel="noopener" href="{{ . | relURL }}" aria-label="WeChat QR 코드">
-                            <span class="fa-stack fa-lg">
+                        <a target="_blank" rel="noopener noreferrer" href="{{ . | relURL }}" aria-label="WeChat QR 코드">
+                            <span class="fa-stack fa-lg" aria-hidden="true">
                                 <i class="fas fa-circle fa-stack-2x"></i>
                                 <i class="fab fa-weixin fa-stack-1x fa-inverse"></i>
                             </span>
                         </a>
                     </li>
-		            {{ end }}
+                    {{ end }}
                     {{ with .Site.Params.social.github }}
                     <li>
-                        <a target="_blank" rel="noopener" href="{{ . }}" aria-label="GitHub 프로필">
-                            <span class="fa-stack fa-lg">
+                        <a target="_blank" rel="noopener noreferrer" href="{{ . }}" aria-label="GitHub 프로필">
+                            <span class="fa-stack fa-lg" aria-hidden="true">
                                 <i class="fas fa-circle fa-stack-2x"></i>
                                 <i class="fab fa-github fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-		            {{ end }}
-                    {{ with .Site.Params.social.gitlab }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-gitlab fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-                    {{ end }}
-                    {{ with .Site.Params.social.git }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-git fa-stack-1x fa-inverse"></i>
                             </span>
                         </a>
                     </li>
                     {{ end }}
                     {{ with .Site.Params.social.linkedin }}
                     <li>
-                        <a target="_blank" rel="noopener" href="{{ . }}" aria-label="LinkedIn 프로필">
-                            <span class="fa-stack fa-lg">
+                        <a target="_blank" rel="noopener noreferrer" href="{{ . }}" aria-label="LinkedIn 프로필">
+                            <span class="fa-stack fa-lg" aria-hidden="true">
                                 <i class="fas fa-circle fa-stack-2x"></i>
                                 <i class="fab fa-linkedin fa-stack-1x fa-inverse"></i>
                             </span>
                         </a>
                     </li>
-		           {{ end }}
-                    {{ with .Site.Params.social.medium }}
+                    {{ end }}
+                    {{ if .Site.Params.social.rss }}
+                    {{- $rss := .OutputFormats.Get "RSS" | default (.Site.Home.OutputFormats.Get "RSS") -}}
+                    {{- with $rss }}
                     <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
+                        <a href="{{ .RelPermalink }}" rel="alternate" type="application/rss+xml" title="{{ $.Site.Title | default "" }} RSS" aria-label="RSS 피드">
+                            <span class="fa-stack fa-lg" aria-hidden="true">
                                 <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-medium fa-stack-1x fa-inverse"></i>
+                                <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
                             </span>
                         </a>
                     </li>
+                    {{- end }}
                     {{ end }}
-                    {{ with .Site.Params.social.stackoverflow }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-stack-overflow fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-                    {{ end }}
-                    {{ with .Site.Params.social.reddit }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-reddit fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-                    {{ end }}
-                    {{ with .Site.Params.social.slack }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-slack fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-                    {{ end }}
-                    {{ with .Site.Params.social.mastodon }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-mastodon fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-                    {{ end }}
-                    {{ with .Site.Params.social.keybase }}
-                    <li>
-                        <a target="_blank" href="{{ . }}">
-                            <span class="fa-stack fa-lg">
-                                <i class="fas fa-circle fa-stack-2x"></i>
-                                <i class="fab fa-keybase fa-stack-1x fa-inverse"></i>
-                            </span>
-                        </a>
-                    </li>
-            {{ end }}
-            {{ with .Site.Params.social.xing }}
-            <li>
-                <a target="_blank" href="{{ . }}">
-                    <span class="fa-stack fa-lg">
-                        <i class="fas fa-circle fa-stack-2x"></i>
-                        <i class="fab fa-xing fa-stack-1x fa-inverse"></i>
-                    </span>
-                </a>
-            </li>
-            {{ end }}
-            {{ with .Site.Params.social.instagram }}
-            <li>
-                <a target="_blank" href="{{ . }}">
-                    <span class="fa-stack fa-lg">
-                        <i class="fas fa-circle fa-stack-2x"></i>
-                        <i class="fab fa-instagram fa-stack-1x fa-inverse"></i>
-                    </span>
-                </a>
-            </li>
-            {{ end }}
-            {{ with .Site.Params.social.flickr }}
-            <li>
-                <a target="_blank" href="{{ . }}">
-                    <span class="fa-stack fa-lg">
-                        <i class="fas fa-circle fa-stack-2x"></i>
-                        <i class="fab fa-flickr fa-stack-1x fa-inverse"></i>
-                    </span>
-                </a>
-            </li>
-           {{ end }}
-           {{ if .Site.Params.social.rss }}
-                   <li>
-                       <a href='{{ with .OutputFormats.Get "RSS" }}{{ .RelPermalink }}{{ end }}' rel="alternate" type="application/rss+xml" title="{{ .Site.Title | default "" }}" aria-label="RSS 피드">
-                           <span class="fa-stack fa-lg">
-                               <i class="fas fa-circle fa-stack-2x"></i>
-                               <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
-                           </span>
-                       </a>
-                   </li>
-            {{ end }}
-             </ul>
-		<p class="copyright text-muted">
-                    Copyright &copy; {{ .Site.Title }} {{ now.Year }} {{- if .Site.Params.icp }} | {{ with .Site.Params.icp }}{{ . | markdownify }}{{ end }}{{- end}}
-                    {{ if .Site.Params.upstreamAttribution }}
-                    <br>
-                    {{ end }}
+                </ul>
+
+                <nav class="footer-links text-center" aria-label="사이트 바로가기">
+                    <a href="{{ "archive/" | relLangURL }}">Archive</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="{{ "categories/" | relLangURL }}">Categories</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="{{ "tags/" | relLangURL }}">Tags</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="{{ "index.xml" | relURL }}">RSS</a>
+                    <span aria-hidden="true">·</span>
+                    <a href="{{ "llms.txt" | relURL }}">llms.txt</a>
+                </nav>
+
+                <p class="copyright text-muted">
+                    Copyright &copy; {{ .Site.Title }} {{ now.Year }}{{- if .Site.Params.icp }} | {{ with .Site.Params.icp }}{{ . | markdownify }}{{ end }}{{- end }}
                 </p>
             </div>
         </div>
     </div>
 </footer>
 
-
-
-<!-- async load function -->
-<script>
-    function loadAsync(u, c) {
-      var d = document, t = 'script',
-          o = d.createElement(t),
-          s = d.getElementsByTagName(t)[0];
-      o.src = u;
-      if (c) { o.addEventListener('load', function (e) { c(null, e); }, false); }
-      s.parentNode.insertBefore(o, s);
-    }
-</script>
-
-<!--
-     Because of the native support for backtick-style fenced code blocks
-     right within the Markdown is landed in Github Pages,
-     From V1.6, There is no need for Highlight.js,
-     so Huxblog drops it officially.
-
-     - https://github.com/blog/2100-github-pages-now-faster-and-simpler-with-jekyll-3-0
-     - https://help.github.com/articles/creating-and-highlighting-code-blocks/
--->
-<!--
-    <script>
-        loadAsync("http://cdn.bootcss.com/highlight.js/8.6/highlight.min.js", function(){
-            hljs.initHighlightingOnLoad();
-        })
-    </script>
-    <link href="http://cdn.bootcss.com/highlight.js/8.6/styles/github.min.css" rel="stylesheet">
--->
-
-
-<!-- push page to Baidu -->
-{{ if .Site.Params.ba_track_id }}
-<script>
-    (function(){
-        var bp = document.createElement('script');
-        var curProtocol = window.location.protocol.split(':')[0];
-        if (curProtocol === 'https'){
-       bp.src = 'https://zz.bdstatic.com/linksubmit/push.js';
-      }
-      else{
-      bp.src = 'http://push.zhanzhang.baidu.com/push.js';
-      }
-        var s = document.getElementsByTagName("script")[0];
-        s.parentNode.insertBefore(bp, s);
-    })();
-</script>
-
-<!-- Baidu Tongji -->
-<script>
-    // dynamic User by Hux
-    var _baId = '{{ .Site.Params.ba_track_id }}';
-
-    // Originial
-    var _hmt = _hmt || [];
-    (function() {
-      var hm = document.createElement("script");
-      hm.src = "//hm.baidu.com/hm.js?" + _baId;
-      var s = document.getElementsByTagName("script")[0];
-      s.parentNode.insertBefore(hm, s);
-    })();
-</script>
-{{ end }}
-
-<!-- Side Catalog -->
-{{ if and (eq .Type "post") (not (eq (.Param "showtoc") false)) }}
+<!-- Sidebar Article Table of Contents -->
+{{ if and .IsPage (eq .Section "post") (not (eq (.Param "showtoc") false)) }}
 <script>
 (() => {
-    const container = document.querySelector('article .post-container');
-    const catalog = document.querySelector('.side-catalog');
-    const body = catalog?.querySelector('.catalog-body');
-    const toggle = catalog?.querySelector('.catalog-toggle');
-    if (!container || !catalog || !body || !toggle) return;
+    const body = document.querySelector('article .article-body');
+    const tocSection = document.querySelector('.sidebar-toc');
+    const tocList = tocSection?.querySelector('.sidebar-toc__list');
+    if (!body || !tocSection || !tocList) return;
 
-    const headings = [...container.querySelectorAll('h1,h2,h3,h4,h5,h6')]
-        .filter((heading) => heading.id && !heading.closest('.zs-modal-box'));
-    if (!headings.length) {
-        catalog.hidden = true;
-        return;
-    }
+    const headings = [...body.querySelectorAll('h2, h3')].filter((h) => h.id && h.textContent.trim());
+    if (headings.length < 2) return;
 
-    body.replaceChildren();
-    body.id = body.id || 'post-catalog';
-    toggle.setAttribute('aria-controls', body.id);
-    toggle.setAttribute('aria-expanded', 'true');
+    tocList.replaceChildren();
+    const linkMap = new Map();
 
-    const links = new Map();
     headings.forEach((heading) => {
-        const link = document.createElement('a');
-        link.href = `#${encodeURIComponent(heading.id)}`;
-        link.rel = 'nofollow';
-        link.title = heading.textContent.trim();
-        link.textContent = heading.textContent.trim();
+        const li = document.createElement('li');
+        li.className = `sidebar-toc__item sidebar-toc__item--${heading.tagName.toLowerCase()}`;
 
-        const item = document.createElement('li');
-        item.className = `${heading.tagName.toLowerCase()}_nav`;
-        item.append(link);
-        body.append(item);
-        links.set(heading.id, item);
+        const a = document.createElement('a');
+        a.className = 'sidebar-toc__link';
+        a.href = `#${encodeURIComponent(heading.id)}`;
+        a.textContent = heading.textContent.trim();
+        a.title = heading.textContent.trim();
+
+        li.append(a);
+        tocList.append(li);
+        linkMap.set(heading.id, a);
     });
 
-    toggle.addEventListener('click', (event) => {
-        event.preventDefault();
-        const folded = catalog.classList.toggle('fold');
-        toggle.setAttribute('aria-expanded', String(!folded));
-    });
+    tocSection.hidden = false;
 
     let scheduled = false;
     const updateActive = () => {
         scheduled = false;
-        let active = headings[0];
-        for (const heading of headings) {
-            if (heading.getBoundingClientRect().top <= 96) active = heading;
+        let current = headings[0];
+        for (const h of headings) {
+            if (h.getBoundingClientRect().top <= 120) current = h;
             else break;
         }
-        links.forEach((item, id) => item.classList.toggle('active', id === active.id));
+        linkMap.forEach((link, id) => {
+            const isActive = id === current.id;
+            link.classList.toggle('is-active', isActive);
+            if (isActive) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
     };
+
     window.addEventListener('scroll', () => {
         if (scheduled) return;
         scheduled = true;
@@ -347,57 +147,39 @@
 </script>
 {{ end }}
 
+<!-- Multilingual About Toggle (no page reload, defaults to Korean on ko-KR site) -->
 {{ if eq (.Param "multilingual") true }}
-<script type="text/javascript">
-    // get nodes
-    var $ko = document.querySelector(".ko");
-    var $en = document.querySelector(".en");
-    var $select = document.querySelector("select.sel-lang");
+<script>
+(() => {
+    const koPanel = document.querySelector('.post-lang-panel.ko');
+    const enPanel = document.querySelector('.post-lang-panel.en');
+    const buttons = document.querySelectorAll('.lang-switcher__btn');
+    if (!koPanel || !enPanel || !buttons.length) return;
 
-    // Changes at v1.8.1: include lang flag as a url query. This interop well with catalog hash anchors.
-    function getLang() { return new URLSearchParams(document.location.search).get("lang") }
-
-    function setLang(newLang) {
-        var params = new URLSearchParams(document.location.search)
-        params.set("lang", newLang)
-        document.location.search = params.toString()  // refresh.
-    }
-
-    // handle render
-    function _render() {
-        var lang = getLang()
-        // ko
-        if (lang == "ko") {
-            document.documentElement.lang = "ko-KR";
-            $select.selectedIndex = 0;
-            $ko.style.display = "block";
-            $ko.classList.add("active");
-            $en.style.display = "none";
-            $en.classList.remove("active");
-            // default to en
-        } else {
-            document.documentElement.lang = "en";
-            $select.selectedIndex = 1;
-            $en.style.display = "block";
-            $en.classList.add("active");
-            $ko.style.display = "none";
-            $ko.classList.remove("active");
+    const applyLang = (lang, syncUrl) => {
+        const isEn = lang === 'en';
+        document.documentElement.lang = isEn ? 'en' : 'ko-KR';
+        koPanel.hidden = isEn;
+        enPanel.hidden = !isEn;
+        buttons.forEach((btn) => {
+            const active = btn.dataset.lang === (isEn ? 'en' : 'ko');
+            btn.setAttribute('aria-pressed', String(active));
+            btn.classList.toggle('is-active', active);
+        });
+        if (syncUrl) {
+            const url = new URL(window.location.href);
+            url.searchParams.set('lang', isEn ? 'en' : 'ko');
+            window.history.replaceState({}, '', url.toString());
         }
-    }
+    };
 
-    // handle select change
-    function onLanChange(index) {
-        var lang;
-        if (index == 0) {
-            lang = "ko"
-        } else {
-            lang = "en"
-        }
-        setLang(lang)
-    }
+    buttons.forEach((btn) => {
+        btn.addEventListener('click', () => applyLang(btn.dataset.lang, true));
+    });
 
-    // init
-    _render();
+    const initial = new URLSearchParams(window.location.search).get('lang');
+    applyLang(initial === 'en' ? 'en' : 'ko', false);
+})();
 </script>
 {{ end }}
 
@@ -405,12 +187,13 @@
 <!-- PlantUML -->
 <script src="https://cdn.jsdelivr.net/gh/jmnote/plantuml-encoder@1.2.4/dist/plantuml-encoder.min.js" integrity="sha256-Qsk2KRBCN5qVZX7B+8+2IvQl1Aqc723qV1tBCQaVoqo=" crossorigin="anonymous"></script>
 <script>
-(function(){
-  let plantumlPrefix = "language-plantuml";
-  Array.prototype.forEach.call(document.querySelectorAll("[class^=" + plantumlPrefix + "]"), function(code){
-    let image = document.createElement("IMG");
-    image.loading = 'lazy'; // Lazy loading
-    image.src = 'http://www.plantuml.com/plantuml/svg/~1' + plantumlEncoder.encode(code.innerText);
+(() => {
+  const plantumlPrefix = "language-plantuml";
+  document.querySelectorAll("[class^=" + plantumlPrefix + "]").forEach((code) => {
+    const image = document.createElement("img");
+    image.loading = 'lazy';
+    image.alt = 'PlantUML diagram';
+    image.src = 'https://www.plantuml.com/plantuml/svg/~1' + plantumlEncoder.encode(code.innerText);
     code.parentNode.parentNode.insertBefore(image, code.parentNode);
     code.parentNode.style.display = 'none';
   });

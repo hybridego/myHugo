@@ -1,0 +1,23 @@
+{{ define "main" }}
+{{- $pages := where .RegularPages "Section" "post" -}}
+{{- $paginator := .Paginate $pages.ByDate.Reverse -}}
+<div data-pagefind-ignore="all" class="container">
+    <div class="row">
+        <div class="
+            col-lg-8 col-lg-offset-1
+            col-md-8 col-md-offset-1
+            col-sm-12
+            col-xs-12
+            post-container
+        ">
+            <header class="page-header-editorial">
+                <h1>전체 글</h1>
+                <p class="page-header-editorial__meta">총 {{ len $pages }}편의 기술 기록</p>
+            </header>
+            {{ partial "post_list.html" . }}
+            {{ partial "pagination.html" . }}
+        </div>
+        {{ partial "sidebar.html" . }}
+    </div>
+</div>
+{{ end }}

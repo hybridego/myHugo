@@ -6,12 +6,12 @@ description: "마이크로서비스 아키텍처의 도입은 소규모 개발�
 excerpt: "마이크로서비스 아키텍처의 도입은 소규모 개발팀, 개발 주기 단축, 언어 선택의 유연성, 서비스 확장성 향상 등 소프트웨어 애플리케이션에 많은 이점을 가져다주었습니다. 동시에 분산 시스템의 복잡한 문제들도 함께 도입되었습니다. 그중 하나의 과제는 마이크로서비스 아키텍처에서 유연하고 안전하며 효율적인 인증 및 권한 부여 방안을 구현하는 것입니다. 이 글에서는 이 문제에 대해 비교적 완전한 논의를 시도할 것입니다."
 date:       2018-02-03 12:00:00
 author:     "Lionel.J"
-image: "/img/2018-02-03-authentication-and-authorization-of-microservice/AuthenticationTrack.jpeg"
+image: ""
 publishDate: 2018-02-03 12:00:00
 tags:
     - Microservice
     - Security
-URL: "/2018/05/22/user_authentication_authorization/"
+URL: "/2018/02/03/authentication-and-authorization-of-microservice/"
 categories: [ Tech ]
 ---
 

@@ -1,0 +1,44 @@
+{{ define "main" }}
+{{- $isCategories := eq .Data.Plural "categories" -}}
+{{- $heading := cond $isCategories "카테고리 목록" "태그 목록" -}}
+<div data-pagefind-ignore="all" class="container">
+    <div class="row">
+        <div class="
+            col-lg-8 col-lg-offset-1
+            col-md-8 col-md-offset-1
+            col-sm-12
+            col-xs-12
+            post-container
+        ">
+            <header class="page-header-editorial">
+                <h1>{{ $heading }}</h1>
+                <p class="page-header-editorial__meta">총 {{ len .Data.Terms }}개</p>
+            </header>
+            {{ if $isCategories }}
+            <ul class="taxonomy-list" role="list">
+                {{ range .Data.Terms.ByCount }}
+                <li class="taxonomy-list__item">
+                    <a class="taxonomy-list__link" href="{{ .Page.RelPermalink }}">
+                        <strong>{{ .Page.LinkTitle }}</strong>
+                        <span>{{ .Count }}편</span>
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+            {{ else }}
+            <ul class="taxonomy-cloud" role="list">
+                {{ range .Data.Terms.ByCount }}
+                <li>
+                    <a class="taxonomy-cloud__pill" href="{{ .Page.RelPermalink }}">
+                        <span>{{ .Page.LinkTitle }}</span>
+                        <span class="taxonomy-cloud__count">{{ .Count }}</span>
+                    </a>
+                </li>
+                {{ end }}
+            </ul>
+            {{ end }}
+        </div>
+        {{ partial "sidebar.html" . }}
+    </div>
+</div>
+{{ end }}

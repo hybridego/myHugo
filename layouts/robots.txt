@@ -1,5 +1,39 @@
 User-agent: *
 Allow: /
 Disallow: /search/
+
+User-agent: GPTBot
+Allow: /
+Disallow: /search/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /search/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /search/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /search/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /search/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /search/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /search/
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /search/
+
 # Algolia-Crawler-Verif: F16C796E63A26280
+# LLMs.txt: {{ "llms.txt" | absURL }}
 Sitemap: {{ "sitemap.xml" | absURL }}

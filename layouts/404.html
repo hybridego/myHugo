@@ -1,0 +1,20 @@
+{{ define "main" }}
+<header class="intro-header intro-header--not-found" style="background-image: url('{{ .Site.Params.image_404 | relURL }}')">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8 col-lg-offset-2 col-md-10 col-md-offset-1">
+                <div class="site-heading not-found-panel">
+                    <h1>404</h1>
+                    <p class="subheading">{{ .Site.Params.title_404 }}</p>
+                    <p class="not-found-panel__copy">요청하신 주소가 변경되었거나 삭제되었습니다. 아래 경로로 이동해 원하는 글을 찾아보세요.</p>
+                    <div class="not-found-panel__actions">
+                        <a class="not-found-panel__btn not-found-panel__btn--primary" href="{{ "/" | relLangURL }}">홈으로 돌아가기</a>
+                        <a class="not-found-panel__btn" href="{{ "search/" | relLangURL }}">게시물 검색</a>
+                        <a class="not-found-panel__btn" href="{{ "archive/" | relLangURL }}">전체 아카이브</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+{{ end }}

@@ -5,7 +5,7 @@ description: "애플리케이션이 출시된 후, 운영팀이 직면하는 큰
 excerpt: "애플리케이션이 출시된 후, 운영팀이 직면하는 큰 과제 중 하나는 기존 서비스에 영향을 주지 않으면서 업그레이드를 수행하는 방법입니다. 이 문서에서는 Istio를 사용하여 애플리케이션의 카나리 릴리스를 구현하는 방법을 소개합니다."
 date:       2017-11-08 15:00:00
 author:     "Lionel.J"
-image: "/img/istio-canary-release/canary_bg.jpg"
+image: ""
 publishDate: 2017-11-08 15:00:00
 tags:
     - Istio

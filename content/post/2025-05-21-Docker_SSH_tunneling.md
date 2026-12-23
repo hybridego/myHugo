@@ -11,7 +11,7 @@ tags:
     - tunneling
     - vscode
     - SSH Remote
-image: /img/2025-05-22-Docker_SSH_tunneling/background.jpg
+image: ""
 categories: [ Tech ]
 URL: "/2025/05/21/Docker_SSH_tunneling"
 draft: false

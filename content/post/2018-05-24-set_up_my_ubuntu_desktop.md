@@ -5,7 +5,7 @@ description: "내 Ubuntu 데스크톱 설정에 대한 모든 것, 나중에 필
 excerpt: "내 Ubuntu 데스크톱 설정에 대한 모든 것, 나중에 필요할 경우를 대비한 메모입니다."
 date:    2018-05-24
 author:     "Lionel.J"
-image: "/img/2018-05-23-service_2_service_auth/background.jpg"
+image: ""
 publishDate: 2018-05-24
 tags:
     - ubuntu
@@ -70,7 +70,7 @@ sudo service polipo restart
 
 이제 Http 프록시는 포트 8123에서 사용 가능합니다.
 
-# Bing 배경화면을 데스크톱 배경으로 설정
+## Bing 배경화면을 데스크톱 배경으로 설정
 
 ```
 sudo add-apt-repository ppa:whizzzkid/bingwallpaper
@@ -78,7 +78,7 @@ sudo apt-get update
 sudo apt-get install bingwallpaper
 ```
 
-# bash에서 vim 모드 사용
+## bash에서 vim 모드 사용
 
 ```
 echo 'set -o vi'>> ~/.bashrc

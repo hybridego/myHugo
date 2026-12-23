@@ -6,7 +6,7 @@ description: "API 게이트웨이와 서비스 메시의 관계는 제가 최근
 excerpt: "API 게이트웨이와 서비스 메시의 관계는 제가 최근에 계속 고민해왔던 문제이며, 동료 및 커뮤니티 친구들과도 몇 차례 논의했습니다. 이 짧은 글은 둘 사이의 유사점과 마이크로서비스 아키텍처에서 이 둘의 다른 용도를 명확하게 요약합니다."
 date:       2018-04-11 09:32:00
 author:     "Lionel.J"
-image: "/img/2018-04-11-service-mesh-vs-api-gateway/background.jpg"
+image: ""
 publishDate: 2018-04-11 09:32:00
 tags:
     - Microservice

@@ -1,6 +1,7 @@
 baseurl = "https://hybridego.github.io/"
 title = "Lionel Blog"
 theme = "hugo-theme-cleanwhite"
+defaultContentLanguage = "ko"
 locale = "ko-KR"
 preserveTaxonomyNames = true
 hasCJKLanguage = true
@@ -44,15 +45,26 @@ enableGitInfo = true
     pattern = "2006"
 
 [outputs]
-home = ["HTML", "RSS", "Algolia"]
+home = ["HTML", "RSS", "Algolia", "LLMS"]
+
+[outputFormats.LLMS]
+baseName = "llms"
+mediaType = "text/plain"
+isPlainText = true
+notAlternative = false
 
 [params]
   title = "Lionel Blog"
+  author = "Lionel.J"
+  mainSections = ["post"]
   header_image = "img/home-bg-jeep.webp"
+  og_image = "img/home-bg-jeep.jpg"
+  og_image_width = 1600
+  og_image_height = 840
   SEOTitle = "Lionel Blog | 프로그래밍과 기술 블로그"
-  description = "Linux·Hugo·Rust·AI 개발 및 시스템 프로그래밍 기록을 정리합니다."
+  description = "Linux·임베디드·Rust·Kubernetes·AI 개발과 시스템 프로그래밍 실전 기록을 정리하는 Lionel.J의 기술 블로그입니다."
   descriptionLength = 160
-  keyword = "Lionel Blog, Lionel.J, hybridego, 프로그래밍, Linux, Hugo, Rust, AI, Kubernetes, microservices, 시스템 프로그래밍"
+  keyword = "Lionel Blog, Lionel.J, hybridego, 프로그래밍, Linux, 임베디드, Android BSP, Hugo, Rust, Go, AI, Kubernetes, Istio, microservices, 시스템 프로그래밍"
   slogan = "The road is under your feet, the heart looks to the distance"
   upstreamAttribution = true
 
@@ -98,7 +110,7 @@ home = ["HTML", "RSS", "Algolia"]
   artalk_site = "lionel blog"
 
   #Enable wechat pay & alipay to allow readers send reward money if they like the articles 
-  reward = true 
+  reward = false 
   # reward_guide = "If you found this article helpful, feel free to reward."
 
   friends = true
@@ -141,7 +153,7 @@ home = ["HTML", "RSS", "Algolia"]
   title = "Perplexity"
   href =  "https://www.perplexity.ai/"
   [[params.bookmark_link]]
-  title =  "Chatgpt"
+  title =  "ChatGPT"
   href = "https://chatgpt.com/"
   [[params.bookmark_link]]
   title = "Claude"
@@ -175,8 +187,8 @@ params = ["categories", "tags"]
 
 [markup]
   [markup.tableOfContents]
-    endLevel = 2
-    startLevel = 1
+    endLevel = 3
+    startLevel = 2
   [markup.highlight]
     style = "dracula"
   [markup.goldmark]

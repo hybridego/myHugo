@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{- $pages := where (where .Site.RegularPages "Section" "post") "Kind" "page" -}}
+<div data-pagefind-ignore="all" class="container">
+    <div class="row">
+        <div class="
+            col-lg-8 col-lg-offset-1
+            col-md-8 col-md-offset-1
+            col-sm-12
+            col-xs-12
+            post-container
+        ">
+            <header class="page-header-editorial">
+                <h1>{{ .Title | default "Posts Archive" }}</h1>
+                <p class="page-header-editorial__meta">총 {{ len $pages }}편의 글</p>
+            </header>
+            <div class="archive-list">
+                {{ range ($pages.ByDate.Reverse.GroupByDate "2006") }}
+                {{ if gt (int .Key) 1 }}
+                <section class="archive-year" aria-labelledby="archive-year-{{ .Key }}">
+                    <h2 id="archive-year-{{ .Key }}" class="archive-year__heading">
+                        <span>{{ .Key }}</span>
+                        <span class="archive-year__count">{{ len .Pages }}편</span>
+                    </h2>
+                    <ul class="archive-entries" role="list">
+                    {{ range .Pages }}
+                        <li class="archive-entries__item">
+                            <a class="archive-entries__link" href="{{ .RelPermalink }}">
+                                <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01. 02." }}</time>
+                                <span>{{ .Title }}</span>
+                            </a>
+                        </li>
+                    {{ end }}
+                    </ul>
+                </section>
+                {{ end }}
+                {{ end }}
+            </div>
+        </div>
+        {{ partial "sidebar.html" . }}
+    </div>
+</div>
+{{ end }}

@@ -2,7 +2,7 @@
 author: Lionel.J
 title: linux debugging
 subtitle: Linux debugging skil
-description: 리눅스 디버깅 하는 몇가지 방법
+description: "리눅스 메모리 디버깅을 위한 페이지 폴트, SIGSEGV·SIGBUS, /proc 파일 분석, OOM Killer, Valgrind·ASAN·LD_PRELOAD·RAII 활용법을 정리합니다."
 date: 2025-05-23T07:42:23+09:00
 publishDate: 2025-05-23
 image: ""

@@ -1,23 +1,19 @@
 <!-- post list -->
 <div data-pagefind-ignore="all">
 {{ range $index, $element := $.Paginator.Pages }}
-<div class="post-preview">
-    <a href="{{ .Permalink }}">
+{{- $preview := (.Description | default .Summary) | plainify | replaceRE "\\s+" " " | strings.TrimSpace | truncate 165 -}}
+{{- $cats := .GetTerms "categories" -}}
+<article class="post-preview">
+    <a href="{{ .RelPermalink }}">
         <h2 class="post-title">
             {{ .Title }}
         </h2>
-	{{with .Params.subtitle }}
-        <h3 class="post-subtitle">
+        {{ with .Params.subtitle }}
+        <p class="post-subtitle">
             {{ . }}
-        </h3>
-	{{ end }}
-        <div class="post-content-preview">
-	{{ with .Description }}
-            {{ . }}
-        {{ else }}
-            {{ .Summary}}
-       {{ end }}
-        </div>
+        </p>
+        {{ end }}
+        <p class="post-content-preview">{{ $preview }}</p>
     </a>
     <p class="post-meta">
     {{ if .Params.metadata }}
@@ -29,12 +25,15 @@
             {{ end }}
         {{ end }}
     {{ else }}
-        <span class="post-meta-author">{{ with .Params.author }}{{ . }}{{ else }}{{ .Site.Title }}{{ end }}</span>
+        <span class="post-meta-author">{{ .Params.author | default .Site.Params.author | default .Site.Title }}</span>
         <span aria-hidden="true">·</span>
         {{ partial "post-dates.html" . }}
+        {{- with $cats }}
+        <span aria-hidden="true">·</span>
+        <a class="post-meta-category" href="{{ (index . 0).RelPermalink }}">{{ (index . 0).LinkTitle }}</a>
+        {{- end }}
     {{ end }}
     </p>
-
-</div>
+</article>
 {{ end }}
 </div>

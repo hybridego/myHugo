@@ -2,7 +2,7 @@
 author: Lionel.J
 title: linux 에서 시스템 Buff and Cache 비우기
 subtitle: linux 시스템의 버퍼와 캐시를 비우는 방법
-description: 강제로 캐시를 비우게 한다.
+description: "리눅스 커널의 /proc/sys/vm/drop_caches(1·2·3 옵션)로 페이지 캐시·덴트리·아이노드 버퍼 캐시를 비우는 방법과 stress 도구 활용법을 정리합니다."
 date: 2025-07-02T15:35:23+09:00
 publishDate: 2025-07-02
 image: ""

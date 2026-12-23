@@ -6,7 +6,7 @@ description: "일부 외부 타사 시스템은 시스템 내부의 마이크로
 excerpt: "일부 외부 타사 시스템도 시스템 내부의 마이크로서비스에 접근해야 할 수 있습니다. 예를 들어 온라인 상점의 경우, 외부 추천 서비스가 상점의 상품 카탈로그 정보를 얻기 위해 시스템에 연결해야 할 수 있습니다. 내부 서비스 간의 접근과 비교하여 외부 시스템의 접근은 엄격한 보안 제어가 필요합니다."
 date:       2018-05-23T18:00:00
 author:     "Lionel.J"
-image: "/img/2018-05-23-external_system_auth/background.jpg"
+image: ""
 publishDate: 2018-05-23T18:00:00
 tags:
     - Microservice

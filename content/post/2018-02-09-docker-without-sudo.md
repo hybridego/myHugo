@@ -6,7 +6,7 @@ description: "sudo 없이 Docker 명령을 실행하는 방법"
 excerpt: "sudo 없이 Docker 명령을 실행하는 방법"
 date:       2018-02-09 10:00:00
 author:     "Lionel.J"
-image:     "/img/docker.jpg"
+image: ""
 publishDate: 2018-02-09 10:00:00
 showtoc: false
 tags:
