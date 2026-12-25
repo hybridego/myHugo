@@ -1,0 +1,30 @@
+{{- $page := .page -}}
+{{- $type := .type -}}
+{{- $isLiveHost := partial "is-live-host.html" $page -}}
+{{- $ads := $page.Site.Params.adsense -}}
+{{- $adsDisabled := or ($page.Param "disableAds") ($page.Param "disable_ads") -}}
+{{- if and $isLiveHost $ads $ads.enable $ads.manual_slots $ads.client (not $adsDisabled) -}}
+    {{- if and (eq $type "inarticle") $ads.inarticle_enable $ads.inarticle_slot -}}
+<aside class="ad-slot ad-slot--inarticle" aria-label="광고" data-ad-unit="github_io_inarticle">
+    <p class="ad-slot__label" aria-hidden="true">Advertisement</p>
+    <ins class="adsbygoogle"
+         style="display:block; text-align:center;"
+         data-ad-layout="in-article"
+         data-ad-format="fluid"
+         data-ad-client="{{ $ads.client }}"
+         data-ad-slot="{{ $ads.inarticle_slot }}"></ins>
+    <script>(function(){var h=location.hostname;if(h&&h!=="localhost"&&h!=="127.0.0.1"&&h!=="::1"){(window.adsbygoogle=window.adsbygoogle||[]).push({});}})();</script>
+</aside>
+    {{- else if and (eq $type "bottom") $ads.post_bottom_enable $ads.post_bottom_slot -}}
+<aside class="ad-slot ad-slot--bottom" aria-label="광고" data-ad-unit="github_io_post_bottom">
+    <p class="ad-slot__label" aria-hidden="true">Advertisement</p>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="{{ $ads.client }}"
+         data-ad-slot="{{ $ads.post_bottom_slot }}"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(function(){var h=location.hostname;if(h&&h!=="localhost"&&h!=="127.0.0.1"&&h!=="::1"){(window.adsbygoogle=window.adsbygoogle||[]).push({});}})();</script>
+</aside>
+    {{- end -}}
+{{- end -}}

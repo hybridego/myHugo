@@ -1,0 +1,3 @@
+{{- $base := lower (printf "%s" .Site.BaseURL) -}}
+{{- $isLocal := or (strings.Contains $base "localhost") (strings.Contains $base "127.0.0.1") (strings.Contains $base "::1") -}}
+{{- return (and hugo.IsProduction (not hugo.IsServer) (not $isLocal)) -}}

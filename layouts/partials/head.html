@@ -386,10 +386,14 @@
     <script src="{{ . | relURL }}" defer></script>
     {{ end }}
 
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2995694833554782"
-     crossorigin="anonymous"></script>
+    {{- $isLiveHost := partial "is-live-host.html" . -}}
+    {{- $ads := .Site.Params.adsense -}}
+    {{- $adsDisabled := or (.Param "disableAds") (.Param "disable_ads") -}}
+    {{- if and $isLiveHost $ads $ads.enable $ads.client (not $adsDisabled) }}
+    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ $ads.client }}" crossorigin="anonymous"></script>
+    {{- end }}
 
-    {{ if .Site.Config.Services.GoogleAnalytics.ID }}
+    {{- if and $isLiveHost .Site.Config.Services.GoogleAnalytics.ID }}
     {{ template "_internal/google_analytics.html" . }}
-    {{ end }}
+    {{- end }}
 </head>

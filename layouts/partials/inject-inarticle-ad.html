@@ -1,0 +1,118 @@
+{{- $content := .content -}}
+{{- $ad := strings.TrimSpace .ad -}}
+{{- $minChars := .minChars | default 450 -}}
+{{- if not $ad -}}
+    {{- return $content -}}
+{{- end -}}
+
+{{- /* Measure prose length excluding fenced code blocks so tiny log-dump posts skip mid-article ads */ -}}
+{{- $proseOnly := replaceRE `(?s)<pre\b[^>]*>.*?</pre>` "" $content | plainify | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- if lt (strings.RuneCount $proseOnly) $minChars -}}
+    {{- return $content -}}
+{{- end -}}
+
+{{- $result := $content -}}
+{{- $injected := false -}}
+
+{{- /* Priority 1-3: Insert cleanly before a mid-article heading (h2 -> h3 -> h4) */ -}}
+{{- range (slice "<h2" "<h3" "<h4") -}}
+    {{- if not $injected -}}
+        {{- $tag := . -}}
+        {{- $parts := split $content $tag -}}
+        {{- $count := sub (len $parts) 1 -}}
+        {{- if ge $count 2 -}}
+            {{- $target := cond (ge $count 4) 3 2 -}}
+            {{- $before := index $parts 0 -}}
+            {{- range $i := seq 1 (sub $target 1) -}}
+                {{- $before = printf "%s%s%s" $before $tag (index $parts $i) -}}
+            {{- end -}}
+            {{- $balanced := and
+                (eq (len (findRE `<pre\b` $before)) (len (findRE `</pre>` $before)))
+                (eq (len (findRE `<ul\b` $before)) (len (findRE `</ul>` $before)))
+                (eq (len (findRE `<ol\b` $before)) (len (findRE `</ol>` $before)))
+                (eq (len (findRE `<li\b` $before)) (len (findRE `</li>` $before)))
+                (eq (len (findRE `<blockquote\b` $before)) (len (findRE `</blockquote>` $before)))
+                (eq (len (findRE `<table\b` $before)) (len (findRE `</table>` $before)))
+            -}}
+            {{- if $balanced -}}
+                {{- $after := "" -}}
+                {{- range $i := seq $target $count -}}
+                    {{- $after = printf "%s%s%s" $after $tag (index $parts $i) -}}
+                {{- end -}}
+                {{- $result = printf "%s\n%s\n%s" $before $ad $after -}}
+                {{- $injected = true -}}
+            {{- end -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* Priority 4: Top-level paragraph boundary outside code blocks/lists/blockquotes/tables */ -}}
+{{- if not $injected -}}
+    {{- $pParts := split $content "</p>" -}}
+    {{- $pCount := sub (len $pParts) 1 -}}
+    {{- if ge $pCount 3 -}}
+        {{- $mid := div $pCount 2 -}}
+        {{- $bestIdx := -1 -}}
+        {{- $bestDist := 99999 -}}
+        {{- $prefix := "" -}}
+        {{- range $i := seq 0 (sub $pCount 2) -}}
+            {{- $prefix = printf "%s%s</p>" $prefix (index $pParts $i) -}}
+            {{- $balanced := and
+                (eq (len (findRE `<pre\b` $prefix)) (len (findRE `</pre>` $prefix)))
+                (eq (len (findRE `<ul\b` $prefix)) (len (findRE `</ul>` $prefix)))
+                (eq (len (findRE `<ol\b` $prefix)) (len (findRE `</ol>` $prefix)))
+                (eq (len (findRE `<li\b` $prefix)) (len (findRE `</li>` $prefix)))
+                (eq (len (findRE `<blockquote\b` $prefix)) (len (findRE `</blockquote>` $prefix)))
+                (eq (len (findRE `<table\b` $prefix)) (len (findRE `</table>` $prefix)))
+            -}}
+            {{- if $balanced -}}
+                {{- $pos := add $i 1 -}}
+                {{- $dist := cond (ge $pos $mid) (sub $pos $mid) (sub $mid $pos) -}}
+                {{- if lt $dist $bestDist -}}
+                    {{- $bestDist = $dist -}}
+                    {{- $bestIdx = $i -}}
+                {{- end -}}
+            {{- end -}}
+        {{- end -}}
+        {{- if ge $bestIdx 0 -}}
+            {{- $before := "" -}}
+            {{- range $i := seq 0 $bestIdx -}}
+                {{- $before = printf "%s%s</p>" $before (index $pParts $i) -}}
+            {{- end -}}
+            {{- $after := "" -}}
+            {{- range $i := seq (add $bestIdx 1) (sub $pCount 1) -}}
+                {{- $after = printf "%s%s</p>" $after (index $pParts $i) -}}
+            {{- end -}}
+            {{- $after = printf "%s%s" $after (index $pParts $pCount) -}}
+            {{- $result = printf "%s\n%s\n%s" $before $ad $after -}}
+            {{- $injected = true -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{- /* Priority 5: Long flat unordered list (e.g. directory/skill reference posts without headings) */ -}}
+{{- if not $injected -}}
+    {{- $ulCount := len (findRE `<ul\b` $content) -}}
+    {{- $olCount := len (findRE `<ol\b` $content) -}}
+    {{- $liParts := split $content "</li>" -}}
+    {{- $liCount := sub (len $liParts) 1 -}}
+    {{- if and (eq $ulCount 1) (eq $olCount 0) (ge $liCount 12) -}}
+        {{- $mid := div $liCount 2 -}}
+        {{- $before := "" -}}
+        {{- range $i := seq 0 (sub $mid 1) -}}
+            {{- $before = printf "%s%s</li>" $before (index $liParts $i) -}}
+        {{- end -}}
+        {{- $preBalanced := eq (len (findRE `<pre\b` $before)) (len (findRE `</pre>` $before)) -}}
+        {{- if $preBalanced -}}
+            {{- $after := "" -}}
+            {{- range $i := seq $mid (sub $liCount 1) -}}
+                {{- $after = printf "%s%s</li>" $after (index $liParts $i) -}}
+            {{- end -}}
+            {{- $after = printf "%s%s" $after (index $liParts $liCount) -}}
+            {{- $result = printf "%s</ul>\n%s\n<ul>%s" $before $ad $after -}}
+            {{- $injected = true -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}
+
+{{- return $result -}}

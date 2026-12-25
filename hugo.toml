@@ -182,6 +182,17 @@ notAlternative = true
 vars = ["title", "summary", "date", "publishdate", "lastmod", "permalink"]
 params = ["categories", "tags"]
 
+# Google AdSense (production non-localhost builds only; override per post with `disableAds: true`)
+[params.adsense]
+enable = true
+client = "ca-pub-2995694833554782"
+manual_slots = true
+inarticle_enable = true
+inarticle_slot = "6011964179"
+inarticle_min_chars = 450
+post_bottom_enable = true
+post_bottom_slot = "6774381508"
+
 # Note: [outputs.Algolia] section removed - it was causing "Unknown kind" warnings
 # The Algolia output format is already defined in [outputFormats.Algolia] above
 

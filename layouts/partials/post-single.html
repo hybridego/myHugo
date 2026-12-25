@@ -1,4 +1,8 @@
 {{- $content := replaceRE `(?sU)^\s*<h1[^>]*>.*?</h1>` "" .Content 1 -}}
+{{- $inArticleAd := partial "adsense-slot.html" (dict "page" . "type" "inarticle") -}}
+{{- $minChars := 450 -}}
+{{- with .Site.Params.adsense.inarticle_min_chars }}{{ $minChars = . }}{{ end -}}
+{{- $renderedContent := partial "inject-inarticle-ad.html" (dict "content" $content "ad" $inArticleAd "minChars" $minChars) -}}
 {{- $catTerms := .GetTerms "categories" -}}
 {{- $readMinutes := .ReadingTime -}}
 {{- if lt $readMinutes 1 }}{{ $readMinutes = 1 }}{{ end -}}
@@ -53,8 +57,10 @@
                 {{- end }}
 
                 <div class="article-body">
-                    {{ $content | safeHTML }}
+                    {{ $renderedContent | safeHTML }}
                 </div>
+
+                {{ partial "adsense-slot.html" (dict "page" . "type" "bottom") }}
 
                 {{ partial "related-posts.html" . }}
 
