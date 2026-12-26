@@ -746,21 +746,40 @@ code:not(pre code) {
 
 .post-container img {
   border-radius: 6px;
+  border: 1px solid color-mix(in oklch, var(--hairline) 75%, transparent);
+}
+
+/* Defensive styling for native Mermaid code blocks (light editorial surface) */
+.post-container pre.mermaid {
+  padding: 1.25rem;
+  margin: 1.6em 0;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.45;
+  text-align: center;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.post-container pre.mermaid svg {
+  display: inline-block;
+  max-width: none;
+  height: auto;
+  vertical-align: middle;
 }
 
 /* Tables */
-.table > thead > tr > th,
-.post-container table thead th {
-  color: var(--ink);
-  background: var(--surface-muted);
-  border-bottom: 2px solid var(--brand) !important;
-  text-align: left;
-  vertical-align: bottom;
-}
-
-.table > tbody > tr:nth-of-type(even),
-.post-container table tbody tr:nth-of-type(even) {
-  background: color-mix(in oklch, var(--surface-muted) 55%, var(--canvas));
+.post-container table,
+.post-container .table {
+  width: 100%;
+  table-layout: auto;
+  background: var(--surface);
+  font-size: 0.92em;
 }
 
 .post-container .table > thead > tr > th,
@@ -771,12 +790,37 @@ code:not(pre code) {
   font-variant-numeric: tabular-nums;
   line-height: 1.55;
   text-align: left;
-  border-color: var(--hairline) !important;
+  border: 1px solid var(--hairline) !important;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+.table > thead > tr > th,
+.post-container .table > thead > tr > th,
+.post-container table > thead > tr > th {
+  color: var(--ink);
+  background: var(--surface-muted);
+  font-weight: 700;
+  border-bottom: 2px solid var(--brand) !important;
+  text-align: left;
+  vertical-align: bottom;
+}
+
+.table > tbody > tr:nth-of-type(even),
+.post-container table tbody tr:nth-of-type(even) {
+  background: color-mix(in oklch, var(--surface-muted) 55%, var(--canvas));
 }
 
 .post-container .table > tbody > tr > td,
 .post-container table > tbody > tr > td {
   vertical-align: top;
+}
+
+.post-container table code,
+.table-scroll code {
+  overflow-wrap: break-word;
+  word-break: normal;
+  font-size: 0.84em;
 }
 
 /* Google AdSense Editorial Slots (CLS-safe, warm hairline framing) */
@@ -1666,8 +1710,17 @@ footer a {
 
 /* Responsive Tables */
 .table-scroll {
+  width: 100%;
   max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  -webkit-overflow-scrolling: touch;
   margin-block: 1.4em;
+  border-radius: 6px;
+}
+
+.table-scroll[role="region"] {
+  box-shadow: inset -10px 0 10px -10px oklch(23.5% 0.018 248 / 0.22);
 }
 
 .table-scroll table {
@@ -1757,27 +1810,34 @@ footer a {
 
   .table-scroll table {
     width: 100%;
-    min-width: 30rem;
-    table-layout: fixed;
+    min-width: 0;
+    table-layout: auto;
   }
 
   .table-scroll table:has(tr > :nth-child(3)) {
-    min-width: 45rem;
+    min-width: 480px;
   }
 
   .table-scroll table:has(tr > :nth-child(4)) {
-    min-width: 60rem;
+    min-width: 600px;
   }
 
   .table-scroll table:has(tr > :nth-child(5)) {
-    min-width: 75rem;
+    min-width: 720px;
+  }
+
+  .post-container .table > thead > tr > th,
+  .post-container .table > tbody > tr > td,
+  .post-container table > thead > tr > th,
+  .post-container table > tbody > tr > td {
+    padding: 0.6em 0.72em;
   }
 
   .table-scroll th,
   .table-scroll td {
     white-space: normal !important;
-    overflow-wrap: anywhere;
-    word-break: normal;
+    word-break: keep-all;
+    overflow-wrap: break-word;
   }
 
   .navbar-custom.is-fixed {

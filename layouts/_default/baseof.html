@@ -39,7 +39,53 @@
           data-cfasync="false" defer></script>
   <script data-cfasync="false" defer>
     document.addEventListener('DOMContentLoaded', function () {
-      mermaid.initialize({ startOnLoad: true, securityLevel: 'loose' });
+      mermaid.initialize({
+        startOnLoad: true,
+        theme: 'base',
+        securityLevel: 'strict',
+        fontFamily: '-apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Pretendard Variable", "Pretendard", "Noto Sans KR", "Malgun Gothic", "Helvetica Neue", Arial, sans-serif',
+        themeVariables: {
+          background: '#fdfbf8',
+          primaryColor: '#e6f1ec',
+          primaryTextColor: '#1b222c',
+          primaryBorderColor: '#2d6150',
+          secondaryColor: '#f3efe6',
+          secondaryTextColor: '#1b222c',
+          secondaryBorderColor: '#b9b2a3',
+          tertiaryColor: '#f6efe0',
+          tertiaryTextColor: '#1b222c',
+          tertiaryBorderColor: '#c9a66b',
+          lineColor: '#3a4654',
+          textColor: '#1b222c',
+          mainBkg: '#e6f1ec',
+          nodeBorder: '#2d6150',
+          clusterBkg: '#faf7f2',
+          clusterBorder: '#d8d3c8',
+          edgeLabelBackground: '#fdfbf8',
+          actorBkg: '#e6f1ec',
+          actorBorder: '#2d6150',
+          actorTextColor: '#1b222c',
+          actorLineColor: '#9aa3ad',
+          signalColor: '#2b3644',
+          signalTextColor: '#1b222c',
+          labelBoxBkgColor: '#f3efe6',
+          labelBoxBorderColor: '#d8d3c8',
+          labelTextColor: '#1b222c',
+          noteBkgColor: '#f6efe0',
+          noteBorderColor: '#c9a66b',
+          noteTextColor: '#1b222c',
+          fontSize: '14px'
+        },
+        flowchart: {
+          nodeSpacing: 40,
+          rankSpacing: 50,
+          useMaxWidth: false,
+          htmlLabels: true
+        },
+        sequence: {
+          useMaxWidth: false
+        }
+      });
     });
   </script>
 {{ end }}
